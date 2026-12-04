@@ -42,7 +42,7 @@
 }
 
 /*
-  Veyra — carousel splitter.
+  Carousel splitter.
 
   Structure of this file
     1. tokens
@@ -64,6 +64,8 @@
       else is Schibsted Grotesk. Numbers are Spline Sans Mono so they do not
       jitter while you swipe.
     · No gradients, including in masks: the reel clips, it does not fade.
+    · Resolution is a property of the image, not a fixed number: the Max tier
+      renders every pixel the source can supply.
     · No card grid, no icon set, no testimonial, no stats, no "how it works"
       band. There is one screen and one action; the copy says so in 94 words.
 */
@@ -242,20 +244,32 @@ code {
 .top__brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--serif);
-  font-size: 23px;
-  letter-spacing: -0.02em;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
   color: var(--ink);
   text-decoration: none;
 }
 
+/* a two-slide mark: the product, not a logo */
 .top__mark {
-  width: 7px;
-  height: 7px;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
+  position: relative;
+  width: 13px;
+  height: 11px;
   flex: none;
+  border: 1px solid var(--ink);
+  border-radius: 1px;
+}
+
+.top__mark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--ink);
 }
 
 .top__what {
@@ -450,10 +464,10 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 34px;
+  gap: 5px;
+  min-width: 31px;
   height: 32px;
-  padding: 0 9px;
+  padding: 0 8px;
   border: 0;
   border-right: 1px solid var(--rule);
   background: transparent;
@@ -487,6 +501,31 @@ code {
   color: var(--paper);
 }
 
+/* a resolution the image cannot actually fill: still selectable, but honest
+   about it — a hairline strike through the label rather than hidden */
+.seg button[data-beyond='true'] {
+  color: var(--ink-mute);
+}
+
+.seg button[data-beyond='true']::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 7px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.seg button {
+  position: relative;
+}
+
+.seg button[data-beyond='true'][aria-checked='true'] {
+  color: var(--paper);
+}
+
 /* the little ratio glyphs, drawn with borders rather than icons */
 .seg__shape {
   width: 9px;
@@ -494,6 +533,11 @@ code {
   border: 1px solid currentColor;
   border-radius: 1px;
   opacity: 0.75;
+}
+
+.seg__shape--mid {
+  width: 8px;
+  height: 10.5px;
 }
 
 .seg__shape--tall {
@@ -707,6 +751,12 @@ code {
   letter-spacing: 0.03em;
   color: var(--ink-mute);
   min-height: 1.4em;
+  line-height: 1.6;
+}
+
+/* the one flag that matters: a tier wider than the source is soft */
+.fineprint__warn {
+  color: var(--accent-deep);
 }
 
 /* a 1px progress hairline under the action row, not a modal or a spinner */
@@ -871,8 +921,8 @@ code {
      side by side, with the change button at the end of that second row */
   .controls {
     display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 10px 14px;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
     align-items: end;
   }
   .ctl--count {
@@ -884,15 +934,28 @@ code {
   .ctl--count .seg button {
     flex: 1;
   }
+  .ctl--res {
+    grid-column: 1 / 2;
+  }
+  .ctl--res .seg,
+  .ctl--format .seg {
+    display: flex;
+  }
+  .ctl--res .seg button,
+  .ctl--format .seg button {
+    flex: 1;
+  }
   .ctl--change {
     margin-left: 0;
     order: 0;
-    padding-left: 0;
-    padding-right: 0;
+    padding: 0;
+    height: 32px;
+    justify-self: end;
+    align-self: end;
   }
   .seg button {
     height: 30px;
-    min-width: 30px;
+    min-width: 29px;
   }
   /* portrait 4:5 is taller than it is wide, so cap the slide by height on a
      phone instead of letting it eat the whole screen */

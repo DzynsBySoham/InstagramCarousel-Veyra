@@ -1,4 +1,4 @@
-# Veyra — Instagram carousel splitter
+# Carousel splitter — cut one wide image into Instagram slides
 
 One wide image in, edge-matched Instagram slides out. Plain HTML, CSS and
 JavaScript: no framework, no build step, no dependencies.
@@ -19,7 +19,26 @@ There is one screen and one action.
 2. **Swipe** the reel to check that the joins line up.
 3. **Download** the set as one zip, or a single slide.
 
-Controls are a single row: slide count, ratio, file format. Nothing else.
+Controls are a single row: slide count, ratio, resolution, file format. Nothing else.
+
+## Resolution
+
+Slides are not locked to one size. Pick a tier, and the framing stays identical
+while the output pixels change:
+
+| Ratio | 1080 | 4K | 8K | Max |
+| --- | --- | --- | --- | --- |
+| 1:1 | 1080 × 1080 | 3072 × 3072 | 4608 × 4608 | up to the source |
+| 3:4 | 1080 × 1440 | 3072 × 4096 | 4608 × 6144 | up to the source |
+| 4:5 | 1080 × 1350 | 2304 × 2880 | 3456 × 4320 | up to the source |
+
+**Max** renders every pixel the source can actually supply for the chosen count
+and ratio, and never upscales. A tier the image cannot fill is struck through in
+the UI and says how many pixels per slide it really has, so a soft export is
+never presented as sharp. Output is capped at 8192 px on the long edge, because
+browsers will not reliably encode a larger canvas.
+
+On load the tool pre-selects the largest tier your image can genuinely fill.
 
 ## What it does
 

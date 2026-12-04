@@ -1,5 +1,5 @@
 /*
-  Veyra — carousel splitter.
+  Carousel splitter.
   Plain ES2020 modules, no framework, no build step, no dependencies.
 
   Flow
@@ -12,11 +12,14 @@
 
 import {
   computeGeometry,
+  largestFittingTier,
   RATIOS,
   renderSlide,
   safeBaseName,
   slideFileName,
   slideToBlob,
+  tierFits,
+  TIERS,
 } from './splitter-engine.js';
 import { blobToBytes, createZip } from './zip-writer.js';
 
@@ -36,6 +39,7 @@ const el = {
   status: $('status'),
   counts: [...document.querySelectorAll('[data-count]')],
   ratios: [...document.querySelectorAll('[data-ratio]')],
+  tiers: [...document.querySelectorAll('[data-tier]')],
   formats: [...document.querySelectorAll('[data-format]')],
   reel: $('reel'),
   index: $('index'),
@@ -55,7 +59,8 @@ const state = {
   file: null,
   img: null,
   slides: 3,
-  ratio: 'portrait',
+  ratio: 'fourFive',
+  tier: 'max',
   format: 'png',
   active: 0,
   busy: false,
@@ -103,7 +108,7 @@ function withTransition(update) {
 function recompute() {
   if (!state.img) return;
   const { naturalWidth: w, naturalHeight: h } = state.img;
-  state.geo = computeGeometry(w, h, state.slides, state.ratio);
+  state.geo = computeGeometry(w, h, state.slides, state.ratio, state.tier);
   state.active = Math.min(state.active, state.slides - 1);
 }
 
@@ -246,19 +251,45 @@ function syncControls() {
     b.setAttribute('aria-checked', String(b.dataset.format === state.format));
   });
 
-  const unit = RATIOS[state.ratio];
-  el.dims.textContent = `${unit.w} × ${unit.h} · each slide`;
+  // A tier is marked when the image cannot fill it: still selectable, because a
+  // user may deliberately want a bigger file, but it is never presented as free.
+  el.tiers.forEach((b) => {
+    const id = b.dataset.tier;
+    const fits = !state.img || tierFits(state.img.naturalWidth, state.img.naturalHeight, state.slides, state.ratio, id);
+    b.setAttribute('aria-checked', String(id === state.tier));
+    if (fits) b.removeAttribute('data-beyond');
+    else b.setAttribute('data-beyond', 'true');
+    if (id === 'max') b.title = 'Every pixel your image can supply';
+    else if (fits) b.title = `${b.textContent.trim()} tier — your image has enough pixels`;
+    else b.title = `${b.textContent.trim()} tier — your image is smaller, so this would be upscaled`;
+  });
+
   setActionLabel(`Download ${state.slides} slides`);
   el.oneLabel.textContent = String(state.active + 1);
 
-  if (state.geo) {
-    const trimmed = Math.round((1 - state.geo.coverage) * 100);
-    el.cropNote.textContent = trimmed > 0 ? `${trimmed}% trimmed from the edges` : 'nothing trimmed';
-    const perSlide = ((unit.w * unit.h) / 1e6) * (state.format === 'png' ? 1.55 : 0.28);
-    el.sizeNote.textContent = `about ${readableBytes(perSlide * 1024 * 1024)} per slide, ${state.format === 'png' ? 'PNG' : 'JPEG'}`;
-  } else {
+  const g = state.geo;
+  if (!g) {
     el.cropNote.textContent = '—';
     el.sizeNote.textContent = '—';
+    el.dims.textContent = '—';
+    return;
+  }
+
+  el.dims.textContent = `${g.slideW} × ${g.slideH} · each slide`;
+
+  const trimmed = Math.round((1 - g.coverage) * 100);
+  el.cropNote.textContent = trimmed > 0 ? `${trimmed}% trimmed` : 'nothing trimmed';
+
+  const perSlide = g.megapixels * (state.format === 'png' ? 1.55 : 0.28);
+  const size = readableBytes(perSlide * 1024 * 1024);
+
+  if (g.upscaled) {
+    el.sizeNote.innerHTML =
+      `<span class="fineprint__warn">upscaled — your image has ${Math.round(g.availPerSlide)} px per slide</span> · ~${size} each`;
+  } else if (g.capped) {
+    el.sizeNote.textContent = `${g.megapixels.toFixed(1)} MP each · capped so the browser can encode it · ~${size}`;
+  } else {
+    el.sizeNote.textContent = `${g.megapixels.toFixed(1)} MP each · ~${size}`;
   }
 }
 
@@ -298,6 +329,20 @@ function setRatio(ratio) {
   announce(`Ratio ${RATIOS[ratio].w} by ${RATIOS[ratio].h}. Slides recut.`);
 }
 
+function setTier(tier) {
+  if (tier === state.tier) return;
+  state.tier = tier;
+  recompute();
+  paintAll();
+  syncControls();
+  const g = state.geo;
+  announce(
+    tier === 'max'
+      ? `Max resolution, ${g.slideW} by ${g.slideH} per slide`
+      : `${TIERS[tier].label} tier, ${g.slideW} by ${g.slideH} per slide${g.upscaled ? ', upscaled from your image' : ''}`,
+  );
+}
+
 function setFormat(format) {
   if (format === state.format) return;
   state.format = format;
@@ -328,6 +373,10 @@ function acceptFile(file) {
     state.file = file;
     state.img = img;
     state.active = 0;
+
+    // picking the largest tier the image can genuinely fill means the first
+    // thing a user sees is sharp, without them having to reason about pixels
+    state.tier = largestFittingTier(img.naturalWidth, img.naturalHeight, state.slides, state.ratio);
 
     withTransition(() => {
       el.intro.hidden = true;
@@ -363,6 +412,7 @@ function reset() {
   state.geo = null;
   state.active = 0;
   state.busy = false;
+  state.tier = 'max';
   state.canvases = [];
   el.fileInput.value = '';
   showError('');
@@ -455,6 +505,7 @@ async function downloadAll() {
 
 el.counts.forEach((b) => b.addEventListener('click', () => setSlides(Number(b.dataset.count))));
 el.ratios.forEach((b) => b.addEventListener('click', () => setRatio(b.dataset.ratio)));
+el.tiers.forEach((b) => b.addEventListener('click', () => setTier(b.dataset.tier)));
 el.formats.forEach((b) => b.addEventListener('click', () => setFormat(b.dataset.format)));
 
 el.zip.addEventListener('click', downloadAll);
