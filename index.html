@@ -8,7 +8,7 @@
       name="description"
       content="Drop a wide image, check the cuts, download the slides. Edge to edge at 1:1, 3:4 or 4:5, up to the full resolution of your image."
     />
-    <meta name="theme-color" content="#f7f5f0" />
+    <meta name="theme-color" content="#fafaf8" />
     <meta name="color-scheme" content="light" />
 
     <!--
@@ -46,7 +46,7 @@
         <p class="head__name">Carousel splitter</p>
         <p class="head__local">
           <span class="head__dot" aria-hidden="true"></span>
-          No upload
+          Stays on this device
         </p>
       </header>
 
@@ -54,8 +54,10 @@
         <!-- ── one sentence, then the work ──────────────────────────── -->
         <div class="lead">
           <h1 class="lead__title">One wide image, cut into slides.</h1>
-          <p class="lead__sub">They line up edge to edge as people swipe.</p>
+          <p class="lead__sub">They line up edge to edge.</p>
         </div>
+
+        <p class="visually-hidden" id="status" aria-live="polite" role="status"></p>
 
         <!-- ── empty ────────────────────────────────────────────────── -->
         <section class="empty" id="empty" aria-label="Start">
@@ -75,7 +77,7 @@
               </svg>
             </span>
             <span class="plate__label">Drop a wide image</span>
-            <span class="plate__hint">or <u>browse</u> · paste <kbd>⌘V</kbd></span>
+            <span class="plate__hint">or <u>browse</u> <span class="plate__keys">paste <kbd data-paste-key>⌘V</kbd></span></span>
             <span class="plate__formats">JPEG · PNG · WebP</span>
           </div>
           <p class="error" id="error-empty" role="alert" hidden></p>
@@ -84,7 +86,6 @@
         <!-- ── loaded ───────────────────────────────────────────────── -->
         <section class="work" id="work" aria-labelledby="work-title" hidden>
           <h2 class="visually-hidden" id="work-title">Slides and export settings</h2>
-          <p class="visually-hidden" id="status" aria-live="polite" role="status"></p>
 
           <div class="art">
             <div class="reel-wrap">
@@ -150,24 +151,25 @@
             </p>
             <p class="readout__note" id="out-note" hidden></p>
           </div>
-
-          <!-- actions -->
-          <div class="act">
-            <button type="button" class="act__primary" id="download-zip">
-              <span id="zip-label">Download 3 slides</span>
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M8 2.8v7.6m0 0L4.9 7.3M8 10.4l3.1-3.1" />
-                <path d="M2.8 12.6h10.4" />
-              </svg>
-            </button>
-            <button type="button" class="act__second" id="download-one">
-              Slide <span class="num" id="one-label">1</span>
-            </button>
-            <button type="button" class="act__second act__second--text" id="change">Change image</button>
-          </div>
-
-          <p class="error" id="error" role="alert" hidden></p>
         </section>
+
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <!-- the action toolbar: outside #work so it can pin to the bottom of the
+             sheet on a phone instead of ending where the section ends -->
+        <div class="act" id="act" hidden>
+          <button type="button" class="act__primary" id="download-zip">
+            <span id="zip-label">Download 3 slides</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.8v7.6m0 0L4.9 7.3M8 10.4l3.1-3.1" />
+              <path d="M2.8 12.6h10.4" />
+            </svg>
+          </button>
+          <button type="button" class="act__second" id="download-one">
+            Slide <span class="num" id="one-label">1</span>
+          </button>
+          <button type="button" class="act__second act__second--text" id="change">Change image</button>
+        </div>
       </main>
 
       <footer class="foot">
@@ -176,7 +178,10 @@
           <span><b>2</b>Swipe to check</span>
           <span><b>3</b>Download</span>
         </p>
-        <p class="foot__policy"><code>connect-src 'none'</code> — nothing can be sent anywhere.</p>
+        <p class="foot__policy">
+          Images stay in this tab. <code>connect-src 'none'</code> blocks every
+          outbound request.
+        </p>
       </footer>
     </div>
 

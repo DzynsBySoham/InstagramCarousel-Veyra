@@ -69,18 +69,29 @@ The subject is photographic: the user's artwork fills the page after they drop
 it. A brightly coloured interface would fight it, and a pure-white one would
 make the artwork look like a screenshot.
 
-- **Paper `#F7F5F0`** — warm off-white. Reads as a surface, not a screen.
-- **Pit `#EAE6DD`** — the only filled area, and it sits *behind* the slides.
+The first pass used a warm clay on warm paper. It read as an editorial page,
+but the warmth competed with the artwork: orange and cream make every photo sit
+in a colour cast, and a warm accent at 11px looks slightly muddy. The second
+pass cools everything down and keeps exactly one voice.
+
+- **Paper `#FAFAF8`** — porcelain, not cream. Cool enough to disappear.
+- **Pit `#E9EAE6`** — the only filled area, and it sits *behind* the slides.
   It gives the artwork an edge without drawing a border around it.
-- **Ink `#17160F`** — not `#000`. Warm black, one step off absolute, so hairlines
-  and text sit in the same family.
-- **Clay `#B4412A`** — hue 10°. Red enough to signal action, earthy enough to
-  belong on paper. Deliberately far from the 200–290° indigo/violet zone.
-  Used three ways only: the selected tint, the status mark, the primary button.
+- **Ink `#14171A`** — not `#000`. A black with a trace of blue in it, so it
+  belongs to the same family as the paper.
+- **Slate `#3F6B7D`** — hue 197°, a quiet petrol blue. It is the one saturated
+  colour in the file, and it means "you chose this" or "this is the action".
+  Contrast: 5.6:1 on paper, 5.6:1 for white text on its own fill.
+- **One green dot** `#4F8A5B`, 4px in the masthead. It is the only other hue,
+  and it is a fact, not decoration: nothing is leaving the tab.
 
 The selected state is a **tint plus a hairline**, never a solid fill. A black
 chip in a white row is the heaviest thing on a settings panel, and it pulls the
 eye away from the artwork — which is the only thing worth looking at.
+
+Every text colour was measured against every surface it lands on, not just the
+page background: `#646A6F` (5.2:1 on paper) is the quietest grey, and it still
+clears 4.5:1 on the pit behind the slides.
 
 ## 5. Why these typefaces
 
@@ -110,15 +121,24 @@ The rebuild starts from the constraint rather than the composition:
 - **It has to work at 320px wide with a notch.** The masthead is 13px, sits
   below `env(safe-area-inset-top)`, and the tallest thing on screen is the
   artwork once there is one.
-- **Settings are words on hairlines.** Four 40px rows: a small label, then the
-  options as bare text that tints when chosen. At 900px the four rows become a
+- **Settings are words on hairlines.** Four rows of 40–46px: a small label, then
+  the options as bare text that tints when chosen. Targets are 34px and each
+  group is one tab stop, with arrow keys and Home/End moving inside it — seven
+  counts should not cost seven presses of Tab. At 900px the four rows become a
   two-column grid, which is a layout change rather than a re-skin.
 - **The readout is two facts and one optional sentence.** `1080 × 1440 px ·
   ~2.4 MB PNG` fits on one line at 320px (measured with the real font metrics,
   not estimated). The note line only exists when there is something honest to
   disclose — an upscale or the 8192px cap.
-- **The primary button is pinned to the bottom of the column** with `margin-top:
-  auto`, so it is reachable with a thumb and never below the fold.
+- **The action row is a toolbar, not a footer.** It sits outside `#work` and
+  sticks to the bottom edge below 900px, with `env(safe-area-inset-bottom)`
+  padding, so the primary action is always under a thumb — even on a 568px-tall
+  viewport where the column cannot fit in one screen. A sticky element that is
+  the last child of a section is clamped by that section, which is why it had to
+  move out of `#work` to behave.
+- **Short viewports get their own rules.** Below 620px tall the subtitle retires,
+  the rows tighten, and the artwork shrinks, because a phone in landscape is
+  still a phone.
 
 ## 7. What was rejected, and why
 
@@ -127,6 +147,9 @@ The rebuild starts from the constraint rather than the composition:
 - **Boxed segmented controls with a solid-black selection.** Turns the settings
   into the loudest element on the page.
 - **A specification table.** It restated numbers the readout already gives.
+- **A warm clay accent on warm paper.** Pleasant on its own, but it put a colour
+  cast on every photo and looked muddy at label sizes. Replaced with porcelain
+  and slate.
 - **Tabs for "Seam check" and "Slides".** One view is enough; the reel is the
   check.
 - **A sidebar repeating the controls.** Two places to change one setting is a
@@ -141,11 +164,13 @@ could not load a modern NSS), so verification was done three ways:
 
 1. **jsdom**, against the real markup and the real scripts, with `fetch`,
    `XMLHttpRequest`, `sendBeacon`, `WebSocket`, `localStorage` and
-   `document.cookie` instrumented — 59 UI assertions, 0 runtime errors.
+   `document.cookie` instrumented — 61 UI assertions, 0 runtime errors.
 2. **A raster harness** (`@jsquash/png`) that decodes the exported bytes and
    measures the seam: adjacent slides agree to 0.00e+0 px at every tier.
 3. **Real font metrics** via `opentype.js` on the shipped woff2 files, to check
    that every line of text fits its column at 320px rather than assuming it.
+   This is how a 14.5px subtitle that needed 292px in a 284px column was caught,
+   and how the seven-count row was sized to give 32px targets at 320px.
 
 The privacy claim is tested the same way, not asserted in prose: zero attempted
 network calls during load, re-crop, ratio change and export; every object URL a

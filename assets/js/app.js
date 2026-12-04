@@ -25,7 +25,7 @@ import { blobToBytes, createZip } from './zip-writer.js';
 
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_BYTES = 30 * 1024 * 1024;
-const PREVIEW_PX = 560; // longest edge of a preview canvas
+const PREVIEW_PX = 900; // longest edge of a preview canvas: sharp on a 2x phone
 const REPORT_DEBOUNCE = 90; // ms, for the swipe index in the caption
 
 const $ = (id) => document.getElementById(id);
@@ -33,8 +33,8 @@ const $ = (id) => document.getElementById(id);
 const el = {
   empty: $('empty'),
   work: $('work'),
+  act: $('act'),
   plate: $('plate'),
-  plateLabel: document.querySelector('.plate__label'),
   fileInput: $('file-input'),
   status: $('status'),
   counts: [...document.querySelectorAll('[data-count]')],
@@ -50,7 +50,7 @@ const el = {
   change: $('change'),
   error: $('error'),
   errorEmpty: $('error-empty'),
-  // the title-block spec sheet updates as you work: it is the readout
+  // the readout under the settings, updated on every change
   outDims: $('out-dims'),
   outSize: $('out-size'),
   outNote: $('out-note'),
@@ -95,13 +95,30 @@ function showError(message) {
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
 
-/** Wrap a state change in a View Transition when the browser supports it. */
+/**
+ * Wrap a state change in a View Transition when the browser supports it. The
+ * update must run even if the transition API throws, or the page would be left
+ * showing the old state.
+ */
 function withTransition(update) {
-  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reduced =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduced) {
     update();
     return;
   }
-  document.startViewTransition(update);
+  let ran = false;
+  const once = () => {
+    if (ran) return;
+    ran = true;
+    update();
+  };
+  try {
+    document.startViewTransition(once);
+  } catch {
+    once();
+  }
 }
 
 /* ── geometry + painting ─────────────────────────────────────────── */
@@ -126,13 +143,12 @@ function buildReel() {
 
   for (let i = 0; i < state.slides; i += 1) {
     const item = document.createElement('li');
-    item.style.display = 'contents';
 
     const slide = document.createElement('button');
     slide.type = 'button';
     slide.className = 'slide';
     slide.dataset.index = String(i);
-    slide.setAttribute('aria-label', `Slide ${i + 1} of ${state.slides}, show full size`);
+    slide.setAttribute('aria-label', `Slide ${i + 1} of ${state.slides}`);
     slide.setAttribute('aria-pressed', String(i === state.active));
 
     const canvas = document.createElement('canvas');
@@ -239,8 +255,38 @@ el.reel.addEventListener('keydown', (event) => {
 
 /* ── controls ────────────────────────────────────────────────────── */
 
+/**
+ * A radio group has one tab stop and arrow keys to move within it. Without
+ * this, Tab walks through all seven slide counts before reaching anything else.
+ */
+function rove(group, activeButton) {
+  group.forEach((b) => {
+    b.tabIndex = b === activeButton ? 0 : -1;
+  });
+}
+
+function gridKeys(group, select) {
+  group.forEach((b, i) => {
+    b.addEventListener('keydown', (event) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      const jump = { Home: 'first', End: 'last' }[event.key];
+      if (step === undefined && !jump) return;
+      event.preventDefault();
+      const next =
+        jump === 'first'
+          ? group[0]
+          : jump === 'last'
+            ? group[group.length - 1]
+            : group[(i + step + group.length) % group.length];
+      next.focus();
+      select(next);
+    });
+  });
+}
+
 /** Set the primary button's label unless an export is mid-flight. */
 function setActionLabel(text) {
+  if (state.busy) return;
   el.zipLabel.textContent = text;
 }
 
@@ -269,6 +315,11 @@ function syncControls() {
     else if (fits) b.title = `${label} tier — your image has enough pixels`;
     else b.title = `${label} tier — your image is smaller, so this is upscaled`;
   });
+
+  rove(el.counts, el.counts.find((b) => b.getAttribute('aria-checked') === 'true') || el.counts[0]);
+  rove(el.ratios, el.ratios.find((b) => b.getAttribute('aria-checked') === 'true') || el.ratios[0]);
+  rove(el.tiers, el.tiers.find((b) => b.getAttribute('aria-checked') === 'true') || el.tiers[0]);
+  rove(el.formats, el.formats.find((b) => b.getAttribute('aria-checked') === 'true') || el.formats[0]);
 
   setActionLabel(`Download ${state.slides} slides`);
   el.oneLabel.textContent = String(state.active + 1);
@@ -376,12 +427,14 @@ function acceptFile(file) {
     return;
   }
 
+  announce('Opening image…');
   const url = URL.createObjectURL(file);
   const img = new Image();
 
   img.onload = () => {
     URL.revokeObjectURL(url);
     showError('');
+    el.error.hidden = true;
     state.file = file;
     state.img = img;
     state.active = 0;
@@ -393,6 +446,7 @@ function acceptFile(file) {
     withTransition(() => {
       el.empty.hidden = true;
       el.work.hidden = false;
+      el.act.hidden = false;
       recompute();
       buildReel();
       paintAll();
@@ -418,30 +472,6 @@ function acceptFile(file) {
   img.src = url;
 }
 
-function reset() {
-  state.file = null;
-  state.img = null;
-  state.geo = null;
-  state.active = 0;
-  state.busy = false;
-  state.tier = 'max';
-  state.canvases = [];
-  el.fileInput.value = '';
-  showError('');
-
-  withTransition(() => {
-    el.work.hidden = true;
-    el.empty.hidden = false;
-  });
-
-  el.reel.replaceChildren();
-  el.plateLabel.textContent = 'Drop a wide image';
-  el.zip.removeAttribute('data-busy');
-  el.zip.disabled = false;
-  el.one.disabled = false;
-  announce('Image removed');
-}
-
 /* ── downloads ───────────────────────────────────────────────────── */
 
 function saveBlob(blob, filename) {
@@ -459,6 +489,11 @@ function setBusy(busy, label) {
   state.busy = busy;
   el.zip.disabled = busy;
   el.one.disabled = busy;
+  el.change.disabled = busy;
+  // the settings would re-cut the reel under an in-flight export
+  [...el.counts, ...el.ratios, ...el.tiers, ...el.formats].forEach((b) => {
+    b.disabled = busy;
+  });
   if (busy) el.zip.setAttribute('data-busy', 'true');
   else el.zip.removeAttribute('data-busy');
   if (label) el.zipLabel.textContent = label;
@@ -471,11 +506,15 @@ async function downloadOne() {
     const blob = await slideToBlob(state.img, state.geo, state.slides, state.active, state.format);
     saveBlob(blob, slideFileName(safeBaseName(state.file.name), state.active, state.slides, state.format));
     announce(`Slide ${state.active + 1} downloaded`);
+    el.zipLabel.textContent = 'Saved';
+    window.setTimeout(() => {
+      if (!state.busy) setActionLabel(`Download ${state.slides} slides`);
+    }, 1600);
   } catch {
     showError('That slide could not be exported. Try a smaller image or JPEG.');
   } finally {
     setBusy(false);
-    syncControls();
+    if (!el.zipLabel.textContent.startsWith('Saved')) syncControls();
   }
 }
 
@@ -499,12 +538,11 @@ async function downloadAll() {
     saveBlob(createZip(entries), `${base}-carousel.zip`);
     announce(`${state.slides} slides downloaded as a zip`);
 
-    state.busy = false;
-    el.zip.disabled = false;
-    el.one.disabled = false;
-    el.zip.removeAttribute('data-busy');
+    // go through setBusy so the settings and Change image unlock with it
+    setBusy(false);
     el.zipLabel.textContent = 'Saved';
-    // hold the confirmation long enough to read, then return to the count
+    // hold the confirmation long enough to read, then return to whatever the
+    // slide count is *now* — it may have changed while the zip was encoding
     window.setTimeout(() => setActionLabel(`Download ${state.slides} slides`), 1600);
   } catch {
     showError('The zip could not be built. Try downloading slides one at a time.');
@@ -519,6 +557,11 @@ el.counts.forEach((b) => b.addEventListener('click', () => setSlides(Number(b.da
 el.ratios.forEach((b) => b.addEventListener('click', () => setRatio(b.dataset.ratio)));
 el.tiers.forEach((b) => b.addEventListener('click', () => setTier(b.dataset.tier)));
 el.formats.forEach((b) => b.addEventListener('click', () => setFormat(b.dataset.format)));
+
+gridKeys(el.counts, (b) => setSlides(Number(b.dataset.count)));
+gridKeys(el.ratios, (b) => setRatio(b.dataset.ratio));
+gridKeys(el.tiers, (b) => setTier(b.dataset.tier));
+gridKeys(el.formats, (b) => setFormat(b.dataset.format));
 
 el.zip.addEventListener('click', downloadAll);
 el.one.addEventListener('click', downloadOne);
@@ -559,6 +602,7 @@ el.plate.addEventListener('dragleave', (event) => {
 
 el.plate.addEventListener('drop', (event) => {
   event.preventDefault();
+  el.plate.dataset.active = 'false';
   acceptFile(event.dataTransfer?.files?.[0]);
 });
 
@@ -591,5 +635,12 @@ window.addEventListener('resize', () => {
 });
 
 /* ── boot ────────────────────────────────────────────────────────── */
+
+// "⌘V" on a Mac, "Ctrl V" everywhere else — the glyph is set in markup so it is
+// present without JS, then corrected here for the platform actually in use
+const pasteKey = document.querySelector('[data-paste-key]');
+if (pasteKey && !/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+  pasteKey.textContent = 'Ctrl V';
+}
 
 syncControls();
