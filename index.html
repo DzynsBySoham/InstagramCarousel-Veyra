@@ -2,13 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Carousel Splitter — cut one wide image into slides</title>
     <meta
       name="description"
       content="Drop a wide image, check the cuts, download the slides. Edge to edge at 1:1, 3:4 or 4:5, up to the full resolution of your image."
     />
-    <meta name="theme-color" content="#f2f0eb" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <meta name="color-scheme" content="light" />
 
     <!--
       Local by construction, and enforced: connect-src 'none' makes the browser
@@ -28,70 +29,35 @@
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-latin-700-normal.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gabarito-latin-600-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/onest-latin-400-normal.woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/styles.css" />
     <script type="module" src="assets/js/app.js"></script>
   </head>
   <body>
     <a class="skip" href="#stage">Skip to the artwork</a>
 
-    <div class="frame">
-      <!-- ── title block: what this is, and the one promise ─────────── -->
-      <header class="block">
-        <div class="block__top">
-          <p class="block__no">Sheet 01 / Carousel</p>
-          <p class="block__local" title="connect-src 'none' — this page cannot make a network request">
-            <span aria-hidden="true"></span>No upload
-          </p>
-        </div>
-
-        <h1 class="block__title">
-          Split<span class="block__dot">.</span>
-        </h1>
-
-        <p class="block__sub">
-          One wide image, cut into slides that line up edge to edge as people swipe.
+    <div class="sheet">
+      <!-- ── masthead: small, quiet, out of the way ─────────────────── -->
+      <header class="head">
+        <p class="head__mark" aria-hidden="true">
+          <span></span><span></span><span></span>
         </p>
-
-        <dl class="spec">
-          <div>
-            <dt>Input</dt>
-            <dd id="spec-input">JPEG · PNG · WebP</dd>
-          </div>
-          <div>
-            <dt>Ratios</dt>
-            <dd>1:1 · 3:4 · 4:5</dd>
-          </div>
-          <div>
-            <dt>Output</dt>
-            <dd id="spec-output">up to the source</dd>
-          </div>
-          <div>
-            <dt>Slides</dt>
-            <dd id="spec-slides">3</dd>
-          </div>
-          <div>
-            <dt>Trim</dt>
-            <dd id="spec-trim">none yet</dd>
-          </div>
-        </dl>
-
-        <p class="block__note">
-          Sliced with the canvas API in this tab. No account, no cookies, no network
-          call possible.
+        <p class="head__name">Carousel splitter</p>
+        <p class="head__local">
+          <span class="head__dot" aria-hidden="true"></span>
+          No upload
         </p>
       </header>
 
-      <!-- ── the stage ─────────────────────────────────────────────── -->
-      <main class="stage" id="stage">
-        <div class="stage__rule" aria-hidden="true">
-          <span class="stage__rule-key">Trim area</span>
-          <span class="tick" id="tick-left" aria-hidden="true"></span>
-          <span class="tick" id="tick-right" aria-hidden="true"></span>
+      <main class="main" id="stage">
+        <!-- ── one sentence, then the work ──────────────────────────── -->
+        <div class="lead">
+          <h1 class="lead__title">One wide image, cut into slides.</h1>
+          <p class="lead__sub">They line up edge to edge as people swipe.</p>
         </div>
 
-        <!-- empty -->
+        <!-- ── empty ────────────────────────────────────────────────── -->
         <section class="empty" id="empty" aria-label="Start">
           <div
             class="plate"
@@ -100,50 +66,42 @@
             tabindex="0"
             aria-label="Drop a wide image, or press Enter to choose one"
           >
-            <span class="plate__corner plate__corner--tl" aria-hidden="true"></span>
-            <span class="plate__corner plate__corner--tr" aria-hidden="true"></span>
-            <span class="plate__corner plate__corner--bl" aria-hidden="true"></span>
-            <span class="plate__corner plate__corner--br" aria-hidden="true"></span>
-
-            <span class="plate__arrow" aria-hidden="true">
-              <svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.25">
-                <path d="M22 34V12" />
-                <path d="M15.5 18.5 22 12l6.5 6.5" />
+            <span class="plate__marks" aria-hidden="true"></span>
+            <span class="plate__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21.5V7.4" />
+                <path d="M11.4 11.6 16 7l4.6 4.6" />
+                <path d="M5.5 20.4v3.1a2 2 0 0 0 2 2h17a2 2 0 0 0 2-2v-3.1" />
               </svg>
             </span>
             <span class="plate__label">Drop a wide image</span>
             <span class="plate__hint">or <u>browse</u> · paste <kbd>⌘V</kbd></span>
-            <span class="plate__formats">JPEG · PNG · WebP · up to 30 MB</span>
+            <span class="plate__formats">JPEG · PNG · WebP</span>
           </div>
           <p class="error" id="error-empty" role="alert" hidden></p>
         </section>
 
-        <!-- loaded -->
+        <!-- ── loaded ───────────────────────────────────────────────── -->
         <section class="work" id="work" aria-labelledby="work-title" hidden>
           <h2 class="visually-hidden" id="work-title">Slides and export settings</h2>
           <p class="visually-hidden" id="status" aria-live="polite" role="status"></p>
 
-          <!-- the artwork: real slides, snapped, swipeable -->
           <div class="art">
-            <div class="art__scroll" id="scroll">
+            <div class="reel-wrap">
               <ol class="reel" id="reel" tabindex="0" aria-label="Slides, scroll sideways to check every cut"></ol>
             </div>
-
-            <!-- live dimension line under the artwork -->
-            <div class="dim" aria-hidden="true">
-              <span class="dim__cap"></span>
-              <span class="dim__line"></span>
-              <span class="dim__label num" id="dim-label">3240 × 1350</span>
-              <span class="dim__line"></span>
-              <span class="dim__cap"></span>
+            <div class="measure" aria-hidden="true">
+              <span class="measure__rule"></span>
+              <span class="measure__value num" id="dim-label">3240 × 1350</span>
+              <span class="measure__rule"></span>
             </div>
           </div>
 
-          <!-- settings: a technical strip, not a form -->
-          <div class="bar" role="group" aria-label="Settings">
-            <div class="set">
+          <!-- settings: bare text rows, no boxes -->
+          <div class="sets" role="group" aria-label="Settings">
+            <div class="set" role="radiogroup" aria-labelledby="k-slides">
               <span class="set__key" id="k-slides">Slides</span>
-              <div class="seg" role="radiogroup" aria-labelledby="k-slides">
+              <div class="set__row set__row--fill">
                 <button type="button" data-count="2" role="radio" aria-checked="false">2</button>
                 <button type="button" data-count="3" role="radio" aria-checked="true">3</button>
                 <button type="button" data-count="4" role="radio" aria-checked="false">4</button>
@@ -154,78 +112,73 @@
               </div>
             </div>
 
-            <div class="set">
+            <div class="set" role="radiogroup" aria-labelledby="k-ratio">
               <span class="set__key" id="k-ratio">Ratio</span>
-              <div class="seg" role="radiogroup" aria-labelledby="k-ratio">
-                <button type="button" data-ratio="square" role="radio" aria-checked="false">
-                  <i class="glyph glyph--1" aria-hidden="true"></i>1:1
-                </button>
-                <button type="button" data-ratio="threeFour" role="radio" aria-checked="false">
-                  <i class="glyph glyph--34" aria-hidden="true"></i>3:4
-                </button>
-                <button type="button" data-ratio="fourFive" role="radio" aria-checked="true">
-                  <i class="glyph glyph--45" aria-hidden="true"></i>4:5
-                </button>
+              <div class="set__row">
+                <button type="button" data-ratio="square" role="radio" aria-checked="false">1:1</button>
+                <button type="button" data-ratio="threeFour" role="radio" aria-checked="false">3:4</button>
+                <button type="button" data-ratio="fourFive" role="radio" aria-checked="true">4:5</button>
               </div>
             </div>
 
-            <div class="set">
+            <div class="set" role="radiogroup" aria-labelledby="k-res">
               <span class="set__key" id="k-res">Resolution</span>
-              <div class="seg" role="radiogroup" aria-labelledby="k-res">
+              <div class="set__row">
                 <button type="button" data-tier="max" role="radio" aria-checked="true" title="Every pixel your image can supply">Max</button>
-                <button type="button" data-tier="hd" role="radio" aria-checked="false" title="1080 px short edge">1080</button>
+                <button type="button" data-tier="hd" role="radio" aria-checked="false" title="1080 px">1080</button>
                 <button type="button" data-tier="uhd" role="radio" aria-checked="false" title="4K tier">4K</button>
                 <button type="button" data-tier="k8" role="radio" aria-checked="false" title="8K tier">8K</button>
               </div>
             </div>
 
-            <div class="set">
+            <div class="set" role="radiogroup" aria-labelledby="k-file">
               <span class="set__key" id="k-file">File</span>
-              <div class="seg" role="radiogroup" aria-labelledby="k-file">
+              <div class="set__row">
                 <button type="button" data-format="png" role="radio" aria-checked="true">PNG</button>
                 <button type="button" data-format="jpg" role="radio" aria-checked="false">JPEG</button>
               </div>
             </div>
           </div>
 
-          <!-- export: the one action, plus a quiet second -->
-          <div class="go">
-            <button type="button" class="go__primary" id="download-zip">
-              <span id="zip-label">Download 3 slides</span>
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M8 2.6v8.2m0 0L4.6 7.4M8 10.8l3.4-3.4" />
-                <path d="M2.6 12.6h10.8" />
-              </svg>
-            </button>
-            <button type="button" class="go__quiet" id="download-one">
-              Slide <span class="num" id="one-label">1</span>
-            </button>
-            <button type="button" class="go__quiet go__quiet--end" id="change">Change image</button>
+          <!-- the readout: two facts on one line; the note only when there
+               is something honest to disclose -->
+          <div class="readout" id="readout">
+            <p class="readout__main">
+              <span id="out-dims" class="num">—</span>
+              <span class="readout__sep" aria-hidden="true">·</span>
+              <span id="out-size" class="num">—</span>
+            </p>
+            <p class="readout__note" id="out-note" hidden></p>
           </div>
 
-          <p class="readout" id="readout">
-            <span id="out-dims">—</span>
-            <span class="readout__sep" aria-hidden="true">/</span>
-            <span id="out-size">—</span>
-            <span class="readout__sep" aria-hidden="true">/</span>
-            <span id="out-note">—</span>
-          </p>
+          <!-- actions -->
+          <div class="act">
+            <button type="button" class="act__primary" id="download-zip">
+              <span id="zip-label">Download 3 slides</span>
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.8v7.6m0 0L4.9 7.3M8 10.4l3.1-3.1" />
+                <path d="M2.8 12.6h10.4" />
+              </svg>
+            </button>
+            <button type="button" class="act__second" id="download-one">
+              Slide <span class="num" id="one-label">1</span>
+            </button>
+            <button type="button" class="act__second act__second--text" id="change">Change image</button>
+          </div>
 
           <p class="error" id="error" role="alert" hidden></p>
         </section>
       </main>
-    </div>
 
-    <footer class="foot">
-      <p class="foot__steps">
-        <span><b>1</b>Drop a panorama</span>
-        <span><b>2</b>Swipe to check every cut</span>
-        <span><b>3</b>Download the set</span>
-      </p>
-      <p class="foot__policy">
-        <code>connect-src 'none'</code> — a network call from this page is impossible.
-      </p>
-    </footer>
+      <footer class="foot">
+        <p class="foot__steps">
+          <span><b>1</b>Drop</span>
+          <span><b>2</b>Swipe to check</span>
+          <span><b>3</b>Download</span>
+        </p>
+        <p class="foot__policy"><code>connect-src 'none'</code> — nothing can be sent anywhere.</p>
+      </footer>
+    </div>
 
     <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
   </body>
