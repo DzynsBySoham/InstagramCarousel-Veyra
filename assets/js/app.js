@@ -31,10 +31,10 @@ const REPORT_DEBOUNCE = 90; // ms, for the swipe index in the caption
 const $ = (id) => document.getElementById(id);
 
 const el = {
-  intro: $('intro'),
-  editor: $('editor'),
-  drop: $('drop'),
-  dropLabel: document.querySelector('.drop__label'),
+  empty: $('empty'),
+  work: $('work'),
+  plate: $('plate'),
+  plateLabel: document.querySelector('.plate__label'),
   fileInput: $('file-input'),
   status: $('status'),
   counts: [...document.querySelectorAll('[data-count]')],
@@ -42,17 +42,22 @@ const el = {
   tiers: [...document.querySelectorAll('[data-tier]')],
   formats: [...document.querySelectorAll('[data-format]')],
   reel: $('reel'),
-  index: $('index'),
-  dims: $('dims'),
+  dimLabel: $('dim-label'),
   zip: $('download-zip'),
   zipLabel: $('zip-label'),
   one: $('download-one'),
   oneLabel: $('one-label'),
-  cropNote: $('crop-note'),
-  sizeNote: $('size-note'),
   change: $('change'),
   error: $('error'),
-  errorIntro: $('error-intro'),
+  errorEmpty: $('error-empty'),
+  // the title-block spec sheet updates as you work: it is the readout
+  specInput: $('spec-input'),
+  specOutput: $('spec-output'),
+  specSlides: $('spec-slides'),
+  specTrim: $('spec-trim'),
+  outDims: $('out-dims'),
+  outSize: $('out-size'),
+  outNote: $('out-note'),
 };
 
 const state = {
@@ -83,8 +88,8 @@ const readableBytes = (n) => {
 
 function showError(message) {
   // a rejection before an image is loaded has nowhere else to live
-  const target = state.img ? el.error : el.errorIntro;
-  const other = state.img ? el.errorIntro : el.error;
+  const target = state.img ? el.error : el.errorEmpty;
+  const other = state.img ? el.errorEmpty : el.error;
   other.hidden = true;
   other.textContent = '';
   target.textContent = message;
@@ -173,9 +178,11 @@ function paintOne(index) {
 
 let reportTimer = 0;
 
-function setActive(index, { scroll = false, announceSlide = false } = {}) {
+function setActive(index, { scroll = false, announceSlide = false, force = false } = {}) {
   const next = Math.max(0, Math.min(state.slides - 1, index));
-  if (next === state.active && !scroll) return;
+  // `force` exists because a fresh reel has no active slide yet, and
+  // setActive(0) on load would otherwise early-return without marking anything
+  if (next === state.active && !scroll && !force) return;
   state.active = next;
 
   [...el.reel.querySelectorAll('.slide')].forEach((slide, i) => {
@@ -184,7 +191,6 @@ function setActive(index, { scroll = false, announceSlide = false } = {}) {
     slide.setAttribute('aria-pressed', String(on));
   });
 
-  el.index.textContent = `${next + 1} / ${state.slides}`;
   el.oneLabel.textContent = String(next + 1);
 
   if (scroll) {
@@ -227,7 +233,9 @@ el.reel.addEventListener(
 
 el.reel.addEventListener('keydown', (event) => {
   const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-  if (!step) return;
+  // note: `if (!step)` would also swallow ArrowLeft, because -1 is falsy and 0
+  // is the only step that should be ignored here
+  if (step === undefined) return;
   event.preventDefault();
   setActive(state.active + step, { scroll: true, announceSlide: true });
   el.reel.querySelector(`.slide[data-index="${state.active}"]`)?.focus();
@@ -251,45 +259,60 @@ function syncControls() {
     b.setAttribute('aria-checked', String(b.dataset.format === state.format));
   });
 
-  // A tier is marked when the image cannot fill it: still selectable, because a
-  // user may deliberately want a bigger file, but it is never presented as free.
+  // a tier the image cannot fill is struck through, never sold as free detail
   el.tiers.forEach((b) => {
     const id = b.dataset.tier;
-    const fits = !state.img || tierFits(state.img.naturalWidth, state.img.naturalHeight, state.slides, state.ratio, id);
+    const fits =
+      !state.img ||
+      tierFits(state.img.naturalWidth, state.img.naturalHeight, state.slides, state.ratio, id);
     b.setAttribute('aria-checked', String(id === state.tier));
     if (fits) b.removeAttribute('data-beyond');
     else b.setAttribute('data-beyond', 'true');
+    const label = b.textContent.trim();
     if (id === 'max') b.title = 'Every pixel your image can supply';
-    else if (fits) b.title = `${b.textContent.trim()} tier — your image has enough pixels`;
-    else b.title = `${b.textContent.trim()} tier — your image is smaller, so this would be upscaled`;
+    else if (fits) b.title = `${label} tier — your image has enough pixels`;
+    else b.title = `${label} tier — your image is smaller, so this is upscaled`;
   });
 
   setActionLabel(`Download ${state.slides} slides`);
   el.oneLabel.textContent = String(state.active + 1);
+  el.specSlides.textContent = String(state.slides);
 
   const g = state.geo;
+  const unit = RATIOS[state.ratio];
+
   if (!g) {
-    el.cropNote.textContent = '—';
-    el.sizeNote.textContent = '—';
-    el.dims.textContent = '—';
+    el.specOutput.textContent = `${unit.label} · up to source`;
+    el.specTrim.textContent = 'none yet';
+    el.dimLabel.textContent = '—';
+    el.outDims.textContent = '—';
+    el.outSize.textContent = '—';
+    el.outNote.textContent = '—';
     return;
   }
 
-  el.dims.textContent = `${g.slideW} × ${g.slideH} · each slide`;
+  el.specInput.textContent = state.img
+    ? `${state.img.naturalWidth} × ${state.img.naturalHeight} px`
+    : 'JPEG · PNG · WebP';
+  el.specOutput.textContent = `${unit.label} · ${g.slideW} × ${g.slideH}`;
 
   const trimmed = Math.round((1 - g.coverage) * 100);
-  el.cropNote.textContent = trimmed > 0 ? `${trimmed}% trimmed` : 'nothing trimmed';
+  el.specTrim.textContent = trimmed > 0 ? `${trimmed}% off the edges` : 'full frame';
+
+  el.dimLabel.textContent = `${g.panW} × ${g.panH}`;
+  el.outDims.textContent = `${g.slideW} × ${g.slideH} each`;
 
   const perSlide = g.megapixels * (state.format === 'png' ? 1.55 : 0.28);
-  const size = readableBytes(perSlide * 1024 * 1024);
+  el.outSize.textContent = `~${readableBytes(perSlide * 1024 * 1024)}`;
 
   if (g.upscaled) {
-    el.sizeNote.innerHTML =
-      `<span class="fineprint__warn">upscaled — your image has ${Math.round(g.availPerSlide)} px per slide</span> · ~${size} each`;
+    el.outNote.innerHTML = `<span class="readout__warn">upscaled from ${Math.round(g.availPerSlide)} px per slide</span>`;
   } else if (g.capped) {
-    el.sizeNote.textContent = `${g.megapixels.toFixed(1)} MP each · capped so the browser can encode it · ~${size}`;
+    el.outNote.textContent = 'capped so the browser can encode it';
+  } else if (state.tier === 'max') {
+    el.outNote.textContent = 'full source detail';
   } else {
-    el.sizeNote.textContent = `${g.megapixels.toFixed(1)} MP each · ~${size}`;
+    el.outNote.textContent = `${state.format === 'png' ? 'PNG' : 'JPEG'} · 1:1 crop of the trim area`;
   }
 }
 
@@ -303,7 +326,7 @@ function setSlides(count) {
   withTransition(() => {
     buildReel();
     paintAll();
-    setActive(0);
+    setActive(0, { force: true });
     syncControls();
   });
 
@@ -324,7 +347,7 @@ function setRatio(ratio) {
   recompute();
   buildReel();
   paintAll();
-  setActive(0);
+  setActive(0, { force: true });
   syncControls();
   announce(`Ratio ${RATIOS[ratio].w} by ${RATIOS[ratio].h}. Slides recut.`);
 }
@@ -379,13 +402,13 @@ function acceptFile(file) {
     state.tier = largestFittingTier(img.naturalWidth, img.naturalHeight, state.slides, state.ratio);
 
     withTransition(() => {
-      el.intro.hidden = true;
-      el.editor.hidden = false;
+      el.empty.hidden = true;
+      el.work.hidden = false;
       recompute();
       buildReel();
       paintAll();
+      setActive(0, { force: true });
       syncControls();
-      setActive(0);
     });
 
     requestAnimationFrame(() => {
@@ -418,12 +441,12 @@ function reset() {
   showError('');
 
   withTransition(() => {
-    el.editor.hidden = true;
-    el.intro.hidden = false;
+    el.work.hidden = true;
+    el.empty.hidden = false;
   });
 
   el.reel.replaceChildren();
-  el.dropLabel.textContent = 'Drop a wide image';
+  el.plateLabel.textContent = 'Drop a wide image';
   el.zip.removeAttribute('data-busy');
   el.zip.disabled = false;
   el.one.disabled = false;
@@ -512,8 +535,8 @@ el.zip.addEventListener('click', downloadAll);
 el.one.addEventListener('click', downloadOne);
 el.change.addEventListener('click', () => el.fileInput.click());
 
-el.drop.addEventListener('click', () => el.fileInput.click());
-el.drop.addEventListener('keydown', (event) => {
+el.plate.addEventListener('click', () => el.fileInput.click());
+el.plate.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
     el.fileInput.click();
@@ -528,24 +551,24 @@ el.fileInput.addEventListener('change', (event) => {
 });
 
 ['dragenter', 'dragover'].forEach((type) =>
-  el.drop.addEventListener(type, (event) => {
+  el.plate.addEventListener(type, (event) => {
     event.preventDefault();
-    el.drop.dataset.active = 'true';
+    el.plate.dataset.active = 'true';
   }),
 );
 
-el.drop.addEventListener('dragleave', (event) => {
+el.plate.addEventListener('dragleave', (event) => {
   // dragleave also fires when crossing a child, so only clear on a real exit
-  if (!el.drop.contains(event.relatedTarget)) el.drop.dataset.active = 'false';
+  if (!el.plate.contains(event.relatedTarget)) el.plate.dataset.active = 'false';
 });
 
 ['dragend', 'drop'].forEach((type) =>
-  el.drop.addEventListener(type, () => {
-    el.drop.dataset.active = 'false';
+  el.plate.addEventListener(type, () => {
+    el.plate.dataset.active = 'false';
   }),
 );
 
-el.drop.addEventListener('drop', (event) => {
+el.plate.addEventListener('drop', (event) => {
   event.preventDefault();
   acceptFile(event.dataTransfer?.files?.[0]);
 });
@@ -553,7 +576,7 @@ el.drop.addEventListener('drop', (event) => {
 // dropping anywhere else must not navigate the tab away from the tool
 ['dragover', 'drop'].forEach((type) =>
   window.addEventListener(type, (event) => {
-    if (!el.drop.contains(event.target) && el.drop.offsetParent !== null) event.preventDefault();
+    if (!el.plate.contains(event.target) && el.plate.offsetParent !== null) event.preventDefault();
   }),
 );
 
