@@ -19,7 +19,7 @@ There is one screen and one action.
 2. **Swipe** the reel to check that the joins line up.
 3. **Download** the set as one zip, or a single slide.
 
-Controls are a single row: slide count, ratio, resolution, file format. Nothing else.
+Four settings, no more: slide count, ratio, resolution, file format.
 
 ## Resolution
 
@@ -43,7 +43,7 @@ On load the tool pre-selects the largest tier your image can genuinely fill.
 ## What it does
 
 - Splits one wide image into 2–10 slides that line up edge to edge.
-- Exports portrait 4:5 (1080 × 1350) or square 1:1 (1080 × 1080) as PNG or JPEG.
+- Exports 1:1, 3:4 or 4:5 at any resolution the source can fill, as PNG or JPEG.
 - Everything runs in the browser with the canvas API; nothing is uploaded.
 
 ## Privacy
@@ -79,34 +79,46 @@ Any static host. No build command, no output directory, no environment variables
 
 ## Design
 
-The page is a **working drawing**, not a landing page with a tool inside it. The
-product cuts images, so the interface borrows the drafting table: a title block,
-a trim area, crop marks at the corners of the drop plate, and a dimension line
-that reads out the real export width under the slides.
+Soft paper, one dark object. The image you are cutting is the only thing on the
+page with weight, so everything else has to get out of its way: words on
+hairlines instead of boxes, one filled surface instead of four, and a single
+solid button that is impossible to miss.
 
-**Type**
-- *Bricolage Grotesque 700* — one display word ("Split"). Squarish curves, an
-  unexpected `p`; a face with character rather than a neutral default.
-- *Archivo 400/500* — every other word.
-- *IBM Plex Mono 400/500* — every number, dimension and key, because
-  measurements should look measured.
+**Type** — three faces, each with one job.
+- *Gabarito 500/600/700* — every heading and every control label. A warm
+  geometric with generous curves; personality without shouting.
+- *Onest 400/500* — running text. Almost invisible, which is the job.
+- *Familjen Grotesk 400/500* — numerals only, in the readout and the measure
+  line, with `tabular-nums` so the numbers stop shifting as they change.
 
 **Colour**
-Vellum `#F2F0EB`, graphite `#1A1A18`, hairline `#D8D4CB`, and one signal:
-vermilion `#C8452B` on trim marks, the dimension line and the primary action. It
-means *this is where the cut is*, so it is never used as decoration.
+Paper `#F7F5F0`, plate `#FFFFFF`, and exactly one filled surface: the pit
+`#EAE6DD` the slides sit in. Ink `#17160F` for text, two greys behind it.
+The accent is clay `#B4412A`, used for the selected state as a soft tint
+(`#F3E4DE` + a hairline), for the status mark, and as the fill of the one
+primary button. Vermilion is not used as decoration anywhere else.
 
 **Structure**
-- Asymmetric two-column sheet: a 268px title block, artwork filling the rest.
-- The artwork gets the space and the weight, because it is the subject.
-- One radius, 2px. The only circle is the 5px status dot.
-- No gradients, no glass, no pure black or white, no icon set, no invented stats.
+- Mobile first. One column at 320px, and the column is the product.
+- The masthead is 13px and sits below `env(safe-area-inset-top)`, so nothing
+  collides with the status bar on a notched phone.
+- Settings are four 40px rows: a label, then bare words that tint when chosen.
+  No segmented control, no black selected chip, no box inside a box.
+- Below them, one line of real numbers, then the actions. The primary button is
+  pinned to the bottom of the column, so it never falls below the fold.
+- Radii: 10px on the plate, pit and primary button; 6px on slides and chips.
+  Nothing is pill-shaped.
+- No gradients, no glass, no blur, no icon set, no invented statistics.
 
 **Motion**
-Crop marks pull outward on hover (the corners are handles), a slide settles in
-when you page, the dimension line draws itself when the width changes, and the
-export button carries a scanning hairline. One View Transition morphs the plate
-into the reel. All of it is disabled under `prefers-reduced-motion`.
+Short and causal. The plate's corner ticks pull outward when you point at it, a
+slide settles as you page, the measure line draws itself when the width changes,
+and the primary button carries a hairline sweep while an export is encoding.
+One View Transition morphs the plate into the reel. Everything is disabled under
+`prefers-reduced-motion`.
+
+See [DESIGN.md](DESIGN.md) for the reference study, the anti-slop checklist this
+design was measured against, and the reasoning behind the choices above.
 
 ## Files
 
@@ -116,7 +128,7 @@ assets/css/styles.css          tokens, layout, motion
 assets/js/app.js               UI controller (one state object, three renders)
 assets/js/splitter-engine.js   geometry + canvas slicing
 assets/js/zip-writer.js        minimal stored-ZIP writer (no library)
-assets/fonts/                  self-hosted Instrument Serif, Schibsted Grotesk, Spline Sans Mono
+assets/fonts/                  self-hosted Gabarito, Onest, Familjen Grotesk (7 woff2)
 serve.mjs                      optional static server for local review
 ```
 

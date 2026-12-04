@@ -51,10 +51,6 @@ const el = {
   error: $('error'),
   errorEmpty: $('error-empty'),
   // the title-block spec sheet updates as you work: it is the readout
-  specInput: $('spec-input'),
-  specOutput: $('spec-output'),
-  specSlides: $('spec-slides'),
-  specTrim: $('spec-trim'),
   outDims: $('out-dims'),
   outSize: $('out-size'),
   outNote: $('out-note'),
@@ -276,44 +272,37 @@ function syncControls() {
 
   setActionLabel(`Download ${state.slides} slides`);
   el.oneLabel.textContent = String(state.active + 1);
-  el.specSlides.textContent = String(state.slides);
 
   const g = state.geo;
   const unit = RATIOS[state.ratio];
 
   if (!g) {
-    el.specOutput.textContent = `${unit.label} · up to source`;
-    el.specTrim.textContent = 'none yet';
     el.dimLabel.textContent = '—';
     el.outDims.textContent = '—';
     el.outSize.textContent = '—';
-    el.outNote.textContent = '—';
+    el.outNote.textContent = '';
+    el.outNote.hidden = true;
     return;
   }
 
-  el.specInput.textContent = state.img
-    ? `${state.img.naturalWidth} × ${state.img.naturalHeight} px`
-    : 'JPEG · PNG · WebP';
-  el.specOutput.textContent = `${unit.label} · ${g.slideW} × ${g.slideH}`;
-
-  const trimmed = Math.round((1 - g.coverage) * 100);
-  el.specTrim.textContent = trimmed > 0 ? `${trimmed}% off the edges` : 'full frame';
-
   el.dimLabel.textContent = `${g.panW} × ${g.panH}`;
-  el.outDims.textContent = `${g.slideW} × ${g.slideH} each`;
+  el.outDims.textContent = `${g.slideW} × ${g.slideH} px`;
 
   const perSlide = g.megapixels * (state.format === 'png' ? 1.55 : 0.28);
-  el.outSize.textContent = `~${readableBytes(perSlide * 1024 * 1024)}`;
+  el.outSize.textContent = `~${readableBytes(perSlide * 1024 * 1024)} ${state.format === 'png' ? 'PNG' : 'JPEG'}`;
 
+  // the note earns its line: warn when detail is invented, otherwise stay quiet
+  let note = '';
   if (g.upscaled) {
-    el.outNote.innerHTML = `<span class="readout__warn">upscaled from ${Math.round(g.availPerSlide)} px per slide</span>`;
+    note = `Upscaled — your image only supplies ${Math.round(g.availPerSlide)} px per slide.`;
   } else if (g.capped) {
-    el.outNote.textContent = 'capped so the browser can encode it';
-  } else if (state.tier === 'max') {
-    el.outNote.textContent = 'full source detail';
-  } else {
-    el.outNote.textContent = `${state.format === 'png' ? 'PNG' : 'JPEG'} · 1:1 crop of the trim area`;
+    note = 'Capped at 8192 px so the browser can encode it.';
   }
+
+  el.outNote.hidden = !note;
+  el.outNote.textContent = note;
+  if (note && g.upscaled) el.outNote.classList.add('readout__warn');
+  else el.outNote.classList.remove('readout__warn');
 }
 
 function setSlides(count) {
