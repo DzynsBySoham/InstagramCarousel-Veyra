@@ -44,5 +44,5 @@ createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
   }
 }).listen(PORT, '0.0.0.0', () => {
-  console.log(`Veyra on http://0.0.0.0:${PORT}`);
+  console.log(`Server on http://0.0.0.0:${PORT}`);
 });

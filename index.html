@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Carousel Splitter — cut a wide image into Instagram slides · Veyra</title>
+    <title>Carousel Splitter — cut one wide image into slides</title>
     <meta
       name="description"
-      content="Drop one wide image, swipe the slides, download them. Cut edge to edge at 1080 × 1350. Runs entirely in your browser."
+      content="Drop a wide image, swipe the slides, download them. Cut edge to edge at 1:1, 3:4 or 4:5, up to the full resolution of your image."
     />
     <meta name="theme-color" content="#f6f3ec" />
 
@@ -25,7 +25,7 @@
     <meta property="og:title" content="Carousel Splitter — one wide image, edge-matched slides" />
     <meta
       property="og:description"
-      content="Drop a wide image, swipe the slides, download them. 1080 × 1350 or 1080 × 1080, cut to the pixel. Nothing leaves your browser."
+      content="Drop a wide image, swipe the slides, download them. 1:1, 3:4 or 4:5, up to the full resolution of your image. Nothing leaves your browser."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -49,23 +49,23 @@
   <body>
     <a class="skip" href="#tool">Skip to the tool</a>
 
-    <!-- ── one row: who made it, what it does, the only guarantee ─────── -->
     <header class="top">
-      <a class="top__brand" href="./" aria-label="Veyra, back to the top">
+      <a class="top__brand" href="./" aria-label="Back to the top">
         <span class="top__mark" aria-hidden="true"></span>
-        Veyra
+        Carousel splitter
       </a>
 
-      <p class="top__what">Carousel splitter</p>
-
-      <p class="top__local" title="connect-src 'none' — no network requests are possible from this page">
+      <p
+        class="top__local"
+        title="connect-src 'none' — no network requests are possible from this page"
+      >
         <span class="top__led" aria-hidden="true"></span>
         Nothing leaves this tab
       </p>
     </header>
 
     <main class="stage" id="tool">
-      <!-- ── empty state: one dropzone, one heading, one line ─────────── -->
+      <!-- ── empty state ────────────────────────────────────────────── -->
       <section class="intro" id="intro" aria-labelledby="intro-title">
         <h1 class="intro__title" id="intro-title">
           One wide image,<br /><em>edge to edge.</em>
@@ -91,18 +91,16 @@
         </div>
 
         <p class="intro__note">
-          Cut into Instagram slides that line up across the swipe. 1080 × 1350, in your browser.
+          Cut into slides that line up across the swipe — up to the full resolution of your image.
         </p>
       </section>
 
-      <!-- ── loaded state: controls, the carousel, the action ─────────── -->
+      <!-- ── loaded state ───────────────────────────────────────────── -->
       <section class="editor" id="editor" aria-labelledby="editor-title" hidden>
         <h2 class="visually-hidden" id="editor-title">Carousel controls and preview</h2>
 
-        <!-- the one screen-reader announcement point, used for every state -->
         <p class="visually-hidden" id="status" aria-live="polite" role="status"></p>
 
-        <!-- controls: three tight groups, single row, no sidebar -->
         <div class="controls" role="group" aria-label="Slide settings">
           <div class="ctl ctl--count">
             <span class="ctl__key" id="count-key">Slides</span>
@@ -120,11 +118,32 @@
           <div class="ctl ctl--ratio">
             <span class="ctl__key" id="ratio-key">Ratio</span>
             <div class="seg" role="radiogroup" aria-labelledby="ratio-key">
-              <button type="button" data-ratio="portrait" role="radio" aria-checked="true">
-                <span class="seg__shape seg__shape--tall" aria-hidden="true"></span>4:5
-              </button>
               <button type="button" data-ratio="square" role="radio" aria-checked="false">
                 <span class="seg__shape" aria-hidden="true"></span>1:1
+              </button>
+              <button type="button" data-ratio="threeFour" role="radio" aria-checked="false">
+                <span class="seg__shape seg__shape--mid" aria-hidden="true"></span>3:4
+              </button>
+              <button type="button" data-ratio="fourFive" role="radio" aria-checked="true">
+                <span class="seg__shape seg__shape--tall" aria-hidden="true"></span>4:5
+              </button>
+            </div>
+          </div>
+
+          <div class="ctl ctl--res">
+            <span class="ctl__key" id="res-key">Resolution</span>
+            <div class="seg" role="radiogroup" aria-labelledby="res-key">
+              <button type="button" data-tier="max" role="radio" aria-checked="true" title="Every pixel your image can supply">
+                Max
+              </button>
+              <button type="button" data-tier="hd" role="radio" aria-checked="false" title="1080 px on the short edge">
+                1080
+              </button>
+              <button type="button" data-tier="uhd" role="radio" aria-checked="false" title="4K tier">
+                4K
+              </button>
+              <button type="button" data-tier="k8" role="radio" aria-checked="false" title="8K tier">
+                8K
               </button>
             </div>
           </div>
@@ -137,12 +156,9 @@
             </div>
           </div>
 
-          <button type="button" class="ctl ctl--change" id="change">
-            Change image
-          </button>
+          <button type="button" class="ctl--change" id="change">Change image</button>
         </div>
 
-        <!-- the carousel: real slides, snapped, swipeable -->
         <div class="board">
           <ol class="reel" id="reel" tabindex="0" aria-label="Carousel slides, scroll sideways to browse"></ol>
 
@@ -152,7 +168,6 @@
           </div>
         </div>
 
-        <!-- one primary action, one quiet alternative -->
         <div class="act">
           <button type="button" class="act__primary" id="download-zip">
             <span id="zip-label">Download 3 slides</span>
@@ -173,11 +188,9 @@
         <p class="error" id="error" role="alert" hidden></p>
       </section>
 
-      <!-- errors that happen before an image is loaded still need a home -->
       <p class="error error--intro" id="error-intro" role="alert" hidden></p>
     </main>
 
-    <!-- ── three lines. that is the whole explanation ─────────────────── -->
     <footer class="foot">
       <p class="foot__how">
         <span><b>1</b> Drop a panorama</span>
@@ -188,7 +201,7 @@
         Sliced with the canvas API in this tab. No upload, no account, no cookies —
         and <code>connect-src 'none'</code> in the page policy makes a network call impossible.
       </p>
-      <p class="foot__meta">Veyra · 2026</p>
+      <p class="foot__meta">2026</p>
     </footer>
 
     <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
