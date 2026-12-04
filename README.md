@@ -79,8 +79,8 @@ Any static host. No build command, no output directory, no environment variables
 
 ## Design
 
-Soft paper, one dark object. The image you are cutting is the only thing on the
-page with weight, so everything else has to get out of its way: words on
+Cool porcelain, one dark object. The image you are cutting is the only thing on
+the page with weight, so everything else has to get out of its way: words on
 hairlines instead of boxes, one filled surface instead of four, and a single
 solid button that is impossible to miss.
 
@@ -92,20 +92,24 @@ solid button that is impossible to miss.
   line, with `tabular-nums` so the numbers stop shifting as they change.
 
 **Colour**
-Paper `#F7F5F0`, plate `#FFFFFF`, and exactly one filled surface: the pit
-`#EAE6DD` the slides sit in. Ink `#17160F` for text, two greys behind it.
-The accent is clay `#B4412A`, used for the selected state as a soft tint
-(`#F3E4DE` + a hairline), for the status mark, and as the fill of the one
-primary button. Vermilion is not used as decoration anywhere else.
+Paper `#FAFAF8`, plate `#FFFFFF`, and exactly one filled surface: the pit
+`#E9EAE6` the slides sit in. Ink `#14171A` for text, two greys behind it, the
+quietest at 5.2:1 so 11px labels stay legible on every surface.
+The accent is slate `#3F6B7D` — a quiet petrol blue at hue 197 — used for the
+selected state as a soft tint (`#DDE8EC` + a hairline), for the mark, and as the
+fill of the one primary button (5.6:1 on its own fill). One 4px green dot in the
+masthead is the only other colour, and it means "nothing is leaving this tab".
 
 **Structure**
 - Mobile first. One column at 320px, and the column is the product.
 - The masthead is 13px and sits below `env(safe-area-inset-top)`, so nothing
   collides with the status bar on a notched phone.
-- Settings are four 40px rows: a label, then bare words that tint when chosen.
-  No segmented control, no black selected chip, no box inside a box.
-- Below them, one line of real numbers, then the actions. The primary button is
-  pinned to the bottom of the column, so it never falls below the fold.
+- Settings are four hairline rows of 40–46px: a label, then bare words that tint
+  when chosen. 34px targets, one tab stop per group, arrow keys to move within
+  it. No segmented control, no black selected chip, no box inside a box.
+- Below them, one line of real numbers, then a pinned action toolbar. On a phone
+  the toolbar sticks to the bottom edge with the safe-area inset respected, so
+  the primary action is always under a thumb; on desktop it sits in the flow.
 - Radii: 10px on the plate, pit and primary button; 6px on slides and chips.
   Nothing is pill-shaped.
 - No gradients, no glass, no blur, no icon set, no invented statistics.
