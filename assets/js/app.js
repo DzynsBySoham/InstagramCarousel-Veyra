@@ -80,6 +80,8 @@ const state = {
   active: 0,
   busy: false,
   geometry: null,
+  // which way the pager last moved, so the preview slides in from that side
+  direction: 'next',
 };
 
 /* ── helpers ──────────────────────────────────────────────────────── */
@@ -104,9 +106,11 @@ const showError = (message) => {
 const setProgress = (fraction, label) => {
   if (fraction === null) {
     el.progress.hidden = true;
+    el.progress.classList.remove('progress-live');
     return;
   }
   el.progress.hidden = false;
+  el.progress.classList.add('progress-live');
   const pct = Math.round(fraction * 100);
   el.progressBar.style.width = `${pct}%`;
   el.progressPct.textContent = label ?? `${pct}%`;
@@ -193,6 +197,7 @@ function buildStrip() {
     tile.append(no);
 
     tile.addEventListener('click', () => {
+      state.direction = i > state.active ? 'next' : 'prev';
       state.active = i;
       syncActive();
     });
@@ -210,6 +215,15 @@ function syncActive() {
     tile.setAttribute('aria-pressed', String(i === state.active));
   });
   paintSlide();
+
+  // Replay the entrance animation on the preview canvas only, so moving through
+  // slides feels like a swipe rather than a hard swap.
+  const canvas = el.slideCanvas;
+  canvas.classList.remove('slide-canvas--next', 'slide-canvas--prev');
+  void canvas.offsetWidth; // force a reflow so the animation restarts
+  canvas.classList.add(`slide-canvas--${state.direction}`);
+
+  el.slideCanvas.setAttribute('aria-label', `Slide ${state.active + 1} of ${state.slides}`);
 }
 
 function paintPanorama() {
@@ -442,10 +456,12 @@ el.tabSlides.addEventListener('click', () => {
 });
 
 el.prev.addEventListener('click', () => {
+  state.direction = 'prev';
   state.active = Math.max(0, state.active - 1);
   syncActive();
 });
 el.next.addEventListener('click', () => {
+  state.direction = 'next';
   state.active = Math.min(state.slides - 1, state.active + 1);
   syncActive();
 });
@@ -524,6 +540,27 @@ document.querySelectorAll('.faq__q').forEach((button) => {
     if (sign) sign.textContent = open ? '+' : '−';
   });
 });
+
+/* One-shot reveal for the privacy boundary. An IntersectionObserver is cheaper
+   than a scroll handler and runs once; if the browser lacks it the line is
+   simply visible from the start, which is the correct fallback. */
+const guardFigure = document.getElementById('guard-figure');
+if (guardFigure && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          guardFigure.dataset.seen = 'true';
+          observer.disconnect();
+        }
+      });
+    },
+    { threshold: 0.4 },
+  );
+  observer.observe(guardFigure);
+} else if (guardFigure) {
+  guardFigure.dataset.seen = 'true';
+}
 
 /* ── boot ─────────────────────────────────────────────────────────── */
 

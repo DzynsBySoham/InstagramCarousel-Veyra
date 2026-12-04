@@ -9,6 +9,21 @@
       content="Upload one wide image and slice it into Instagram slides that line up edge to edge, so your carousel reads as a single panorama while people swipe. Free, no signup, nothing leaves your browser."
     />
     <meta name="theme-color" content="#f6f3ec" />
+
+    <!--
+      Privacy is enforced here, not just promised in the copy.
+      connect-src 'none' stops fetch / XHR / WebSocket / sendBeacon outright, so no
+      code path could upload an image even if one were ever added by mistake.
+      style-src allows inline because the tool sets a few widths in JS; there is no
+      inline <style> block, no injected markup and no third-party origin anywhere.
+      img-src and font-src allow only this origin and local blob: URLs, which is how
+      the dropped file is decoded. Object, form, frame and base are all closed.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"
+    />
+
     <meta property="og:title" content="Free Instagram Carousel Splitter — Seamless Panorama Slides" />
     <meta
       property="og:description"
@@ -33,7 +48,7 @@
         </a>
         <nav class="nav" aria-label="Primary">
           <a class="nav__link--quiet" href="#how">How it works</a>
-          <a class="nav__link--quiet" href="#sizes">Sizes</a>
+          <a class="nav__link--quiet" href="#privacy">Privacy</a>
           <a class="nav__link--quiet" href="#faq">FAQ</a>
           <a class="btn btn--sm" href="#splitter">Open the splitter</a>
         </nav>
@@ -334,7 +349,104 @@
       </section>
 
       <!-- ── method ──────────────────────────────────────────────── -->
-      <section class="band band--sunk" id="how" aria-labelledby="how-title">
+        <!-- ── privacy, stated and then drawn ─────────────────────── -->
+        <section class="shell band" id="privacy" aria-labelledby="privacy-title">
+          <div class="band__head">
+            <div>
+              <p class="eyebrow">Privacy</p>
+              <h2 class="section-title" id="privacy-title">
+                The image never leaves<br />this device.
+              </h2>
+            </div>
+            <p class="prose">
+              Not "uploaded then deleted". Never sent at all. The file you drop is read by your
+              own browser, cropped by your own graphics card, and encoded by your own tab. There
+              is no server in the path, because there is no server.
+            </p>
+          </div>
+
+          <div class="guard">
+            <figure class="guard__figure" id="guard-figure">
+              <svg viewBox="0 0 260 176" role="img" aria-labelledby="guard-caption">
+                <title id="guard-caption"
+                  >Your device drawn as a closed boundary. The image enters and the slides leave,
+                  both by hand, and nothing crosses the dashed line to the network.</title
+                >
+                <!-- device boundary -->
+                <rect x="8.5" y="14.5" width="243" height="120" rx="2" fill="#fbf9f4" stroke="#b9ae98" />
+                <line x1="8.5" y1="34.5" x2="251.5" y2="34.5" stroke="#dbd4c4" />
+                <circle cx="19" cy="24.5" r="2.2" fill="none" stroke="#b9ae98" />
+                <circle cx="27" cy="24.5" r="2.2" fill="none" stroke="#b9ae98" />
+
+                <!-- the source image, entering by hand -->
+                <rect x="24.5" y="52.5" width="58" height="40" fill="#efeade" stroke="#8c2f1f" />
+                <path d="M26 88l16-15 11 10 8-7 19 16" fill="none" stroke="#8c2f1f" stroke-width="1" />
+                <circle cx="66" cy="63" r="3" fill="none" stroke="#8c2f1f" stroke-width="1" />
+                <text x="24" y="106" class="guard__label">your file</text>
+
+                <!-- the split, inside the boundary -->
+                <g stroke="#191712" stroke-width="1" fill="none">
+                  <rect x="104.5" y="52.5" width="18" height="40" />
+                  <rect x="122.5" y="52.5" width="18" height="40" />
+                  <rect x="140.5" y="52.5" width="18" height="40" />
+                </g>
+                <text x="104" y="106" class="guard__label">cut here</text>
+
+                <!-- arrow in -->
+                <path d="M86 72.5h14" stroke="#7a7164" stroke-width="1" />
+                <path d="M97 69l4 3.5-4 3.5" fill="none" stroke="#7a7164" stroke-width="1" />
+
+                <!-- arrow out: to your downloads, still local -->
+                <path d="M163 72.5h18" stroke="#7a7164" stroke-width="1" />
+                <path d="M178 69l4 3.5-4 3.5" fill="none" stroke="#7a7164" stroke-width="1" />
+                <g stroke="#191712" stroke-width="1" fill="#efeade">
+                  <rect x="187.5" y="54.5" width="16" height="36" />
+                  <rect x="201.5" y="58.5" width="16" height="36" />
+                </g>
+                <text x="186" y="106" class="guard__label">your downloads</text>
+
+                <!-- the boundary that is never crossed -->
+                <path d="M8.5 152.5h243" stroke="#b9ae98" stroke-dasharray="3 4" />
+                <path d="M24 152.5v8M235 152.5v8" stroke="#b9ae98" />
+                <text x="8" y="172" class="guard__label">no network call — enforced by policy</text>
+              </svg>
+            </figure>
+
+            <dl class="guard__facts">
+              <div>
+                <dt>Decoding</dt>
+                <dd>Your browser reads the file from a local <code>blob:</code> URL. Nothing is
+                  copied to a server first.</dd>
+              </div>
+              <div>
+                <dt>Slicing</dt>
+                <dd>Canvas <code>drawImage</code> crops from the in-memory image. The maths runs in
+                  this tab.</dd>
+              </div>
+              <div>
+                <dt>Zipping</dt>
+                <dd>The archive is assembled byte by byte in JavaScript and saved directly to your
+                  downloads.</dd>
+              </div>
+              <div>
+                <dt>Storage</dt>
+                <dd>No cookies, no <code>localStorage</code>, no analytics. Closing the tab leaves
+                  nothing behind.</dd>
+              </div>
+              <div class="guard__fact--wide">
+                <dt>Enforced, not promised</dt>
+                <dd>
+                  The page ships a Content-Security-Policy with <code>connect-src 'none'</code>, so
+                  the browser itself refuses any <code>fetch</code>, <code>XMLHttpRequest</code>,
+                  <code>WebSocket</code> or <code>sendBeacon</code>. Even a future edit could not
+                  quietly start uploading without someone removing that line on purpose.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="band band--sunk" id="how" aria-labelledby="how-title">
         <div class="shell">
           <div class="band__head">
             <div>
@@ -595,6 +707,7 @@
               <li><a href="#splitter">Carousel splitter</a></li>
               <li><a href="#sizes">Size reference</a></li>
               <li><a href="#how">How the split works</a></li>
+              <li><a href="#privacy">Where the data goes</a></li>
             </ul>
           </div>
           <div>

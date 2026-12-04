@@ -30,6 +30,48 @@ assets/fonts/              self-hosted Instrument Serif, Schibsted Grotesk, Spli
 serve.mjs                  optional static server for local review
 ```
 
+## Privacy
+
+The image is never uploaded. There is no server in the path.
+
+- The dropped file is decoded from a local `blob:` URL by the browser itself.
+- Cropping and resizing happen in canvas `drawImage`, in this tab.
+- The ZIP is assembled byte by byte in JavaScript and saved to downloads.
+- No cookies, no `localStorage`, no `sessionStorage`, no service worker, no analytics.
+- The only external URL in the page is a plain link to instagram.com that a user
+  would have to click.
+
+This is also enforced, not just described: `index.html` ships a
+Content-Security-Policy with `connect-src 'none'`, so the browser refuses any
+`fetch`, `XMLHttpRequest`, `WebSocket` or `sendBeacon` regardless of what the
+JavaScript does. The policy also closes `object-src`, `form-action`, `base-uri`
+and `frame-src`.
+
+Verified by instrumenting `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`,
+`EventSource`, `RTCPeerConnection`, `window.open`, `localStorage`,
+`sessionStorage`, `document.cookie` and `navigator.serviceWorker`, then running
+the full pipeline (load, re-crop at 2/4/7/10 slides, both ratios, both formats,
+single export and ZIP export): zero attempted calls, zero storage writes, and
+every object URL was a local `blob:`.
+
+## Deploying
+
+Any static host. No build command, no output directory, no environment variables.
+
+| Host | Setting |
+| --- | --- |
+| Vercel | Framework **Other**, build command empty, output directory empty |
+| Netlify | Publish directory `.`, build command empty |
+| GitHub Pages | Deploy from branch, root |
+
+## Motion
+
+One easing family, a 120 / 200 / 420 ms duration scale, and only state that
+needs explaining is animated: the tool settling on load, the preview sliding in
+the direction you paged, cut lines settling when the slide count changes, and the
+progress bar during an export. Everything is disabled under
+`prefers-reduced-motion`.
+
 ## How the seam stays exact
 
 Every slide is a crop of a single shared rectangle in source pixels, at a single
