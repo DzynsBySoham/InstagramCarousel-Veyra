@@ -82,6 +82,12 @@
   --mono: 'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  /* One easing family, one duration scale. Nothing on this page animates for
+     its own sake: state changes, entrances and the seam itself, nothing else. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 120ms;
+  --t-base: 200ms;
+  --t-slow: 420ms;
   --gutter: clamp(20px, 5vw, 64px);
 }
 
@@ -641,6 +647,10 @@ canvas {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
+}
+
+.quickpick button:active {
+  transform: translateY(1px);
 }
 
 /* ratio */
@@ -1350,6 +1360,104 @@ canvas {
   transform: translateY(-1px);
 }
 
+/* privacy diagram — hairlines only, no fills-by-default */
+.guard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: clamp(24px, 3vw, 36px);
+}
+
+.guard__figure {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  padding: 18px;
+  border-radius: var(--r);
+}
+
+.guard__figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.guard__label {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  fill: var(--ink-mute);
+}
+
+/* The boundary is drawn in once when the diagram first scrolls into view, and
+   then it is simply there. A wall that pulses would be decoration. */
+.guard__figure[data-seen='true'] path[stroke-dasharray] {
+  animation: boundary-draw 900ms var(--ease-out) both;
+}
+
+@keyframes boundary-draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 6;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.guard__facts {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.guard__facts > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.guard__facts > div:last-child {
+  border-bottom: 0;
+}
+
+.guard__fact--wide {
+  padding-top: 16px !important;
+}
+
+.guard__facts dt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-top: 3px;
+}
+
+.guard__facts dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.guard__facts code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0 3px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
 /* FAQ */
 .faq-layout {
   display: grid;
@@ -1573,6 +1681,14 @@ canvas {
     grid-template-columns: 1fr;
     gap: 26px;
   }
+  .guard {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .guard__facts > div {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+  }
   .closing {
     grid-template-columns: 1fr;
     gap: 22px;
@@ -1633,6 +1749,184 @@ canvas {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* the sheen is pure decoration, so remove it outright */
+  .progress-live .bar i::after {
+    display: none;
+  }
+}
+
+
+/* ── Motion ──────────────────────────────────────────────────────────
+   Rules for this file:
+   · only enter animations, never exit; exits feel like lag.
+   · durations 120 / 200 / 420ms, one easing family.
+   · every animation is guarded by prefers-reduced-motion at the bottom.
+   · nothing loops except the one dashed boundary in the privacy diagram and
+     the progress bar during an export — both communicate state.
+*/
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sweep-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* page arrival: the tool settles first, the copy follows it */
+.hero__copy {
+  animation: rise-in var(--t-slow) var(--ease-out) both;
+}
+
+.tool {
+  animation: rise-in var(--t-slow) var(--ease-out) 90ms both;
+}
+
+/* swapping between the seam-check and slide views */
+.viewer,
+.slide-view {
+  animation: fade-in var(--t-base) var(--ease-out) both;
+}
+
+/* thumbnails arrive left to right, but by one shared 18ms step — not a
+   0.1s linear cadence repeated forever */
+.strip .tile {
+  animation: sweep-in var(--t-base) var(--ease-out) both;
+}
+.strip .tile:nth-child(1) { animation-delay: 0ms; }
+.strip .tile:nth-child(2) { animation-delay: 18ms; }
+.strip .tile:nth-child(3) { animation-delay: 36ms; }
+.strip .tile:nth-child(4) { animation-delay: 54ms; }
+.strip .tile:nth-child(5) { animation-delay: 72ms; }
+.strip .tile:nth-child(6) { animation-delay: 90ms; }
+.strip .tile:nth-child(7) { animation-delay: 108ms; }
+.strip .tile:nth-child(8) { animation-delay: 126ms; }
+.strip .tile:nth-child(9) { animation-delay: 144ms; }
+.strip .tile:nth-child(10) { animation-delay: 162ms; }
+
+/* the cut lines settle when the count changes, so you can see the re-cut */
+.panorama__cut {
+  transform-origin: top center;
+  animation: cut-settle var(--t-base) var(--ease-out) both;
+}
+
+@keyframes cut-settle {
+  from {
+    opacity: 0;
+    transform: scaleY(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* the accent rule under the eyebrow draws itself in */
+.eyebrow::after {
+  transform-origin: left center;
+  animation: rule-grow var(--t-slow) var(--ease-out) both;
+}
+
+@keyframes rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* a slide change in the single-slide view is a horizontal shift, matching the
+   gesture people will use to browse the carousel */
+.slide-canvas--next {
+  animation: slide-from-right var(--t-base) var(--ease-out) both;
+}
+.slide-canvas--prev {
+  animation: slide-from-left var(--t-base) var(--ease-out) both;
+}
+
+@keyframes slide-from-right {
+  from {
+    opacity: 0.4;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide-from-left {
+  from {
+    opacity: 0.4;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* the dropzone breathes a hair when a drag is over it */
+.drop[data-active='true'] .drop__glyph {
+  animation: glyph-lift var(--t-base) var(--ease-out) both;
+}
+
+@keyframes glyph-lift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+/* A solid wipe travels along the filled part of the bar during an export, so a
+   slow ZIP still looks alive. Solid block, not a gradient: the palette rule
+   holds even in a 3px-tall detail. */
+.progress-live .bar i::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  background: rgba(253, 248, 243, 0.85);
+  opacity: 0.7;
+  animation: bar-scan 900ms linear infinite;
+}
+
+@keyframes bar-scan {
+  from {
+    transform: translateX(-24px);
+  }
+  to {
+    transform: translateX(96px);
   }
 }
