@@ -77,19 +77,36 @@ Any static host. No build command, no output directory, no environment variables
 | Netlify | Publish directory `.`, build command empty |
 | GitHub Pages | Deploy from branch, root |
 
-## Design notes
+## Design
 
-- One accent (oxblood, 9° hue) on three things only: the drag-active dropzone
-  rule, the active slide ring, and the primary button.
-- Paper `#F6F3EC`, ink `#191712`. No pure white or black, no gradients anywhere,
-  including masks.
-- Radius `3px`. The only circles are a 5px status dot and two 7–9px marks.
-- Instrument Serif appears twice (the h1 and the brand). Everything else is
-  Schibsted Grotesk; numbers are Spline Sans Mono so they don't jitter on swipe.
-- Motion: one easing family, a 130 / 220 / 440 ms scale, opacity and transform
-  only, and a View Transition between the empty and loaded screens. The single
-  loop is the export progress hairline, removed under `prefers-reduced-motion`.
-- 120 words of visible copy in total.
+The page is a **working drawing**, not a landing page with a tool inside it. The
+product cuts images, so the interface borrows the drafting table: a title block,
+a trim area, crop marks at the corners of the drop plate, and a dimension line
+that reads out the real export width under the slides.
+
+**Type**
+- *Bricolage Grotesque 700* — one display word ("Split"). Squarish curves, an
+  unexpected `p`; a face with character rather than a neutral default.
+- *Archivo 400/500* — every other word.
+- *IBM Plex Mono 400/500* — every number, dimension and key, because
+  measurements should look measured.
+
+**Colour**
+Vellum `#F2F0EB`, graphite `#1A1A18`, hairline `#D8D4CB`, and one signal:
+vermilion `#C8452B` on trim marks, the dimension line and the primary action. It
+means *this is where the cut is*, so it is never used as decoration.
+
+**Structure**
+- Asymmetric two-column sheet: a 268px title block, artwork filling the rest.
+- The artwork gets the space and the weight, because it is the subject.
+- One radius, 2px. The only circle is the 5px status dot.
+- No gradients, no glass, no pure black or white, no icon set, no invented stats.
+
+**Motion**
+Crop marks pull outward on hover (the corners are handles), a slide settles in
+when you page, the dimension line draws itself when the width changes, and the
+export button carries a scanning hairline. One View Transition morphs the plate
+into the reel. All of it is disabled under `prefers-reduced-motion`.
 
 ## Files
 

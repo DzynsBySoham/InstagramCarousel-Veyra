@@ -6,16 +6,15 @@
     <title>Carousel Splitter — cut one wide image into slides</title>
     <meta
       name="description"
-      content="Drop a wide image, swipe the slides, download them. Cut edge to edge at 1:1, 3:4 or 4:5, up to the full resolution of your image."
+      content="Drop a wide image, check the cuts, download the slides. Edge to edge at 1:1, 3:4 or 4:5, up to the full resolution of your image."
     />
-    <meta name="theme-color" content="#f6f3ec" />
+    <meta name="theme-color" content="#f2f0eb" />
 
     <!--
-      Processing is local by construction and enforced by policy: connect-src 'none'
-      makes the browser refuse fetch / XHR / WebSocket / sendBeacon outright, so no
-      image could be uploaded even if the JavaScript ever tried. img-src and font-src
-      allow only this origin plus the local blob: URL used to decode the dropped file.
-      style-src permits inline because a few widths are set from JS.
+      Local by construction, and enforced: connect-src 'none' makes the browser
+      refuse fetch / XHR / WebSocket / sendBeacon, so no image could be uploaded
+      even if the script ever tried. Only this origin and a local blob: URL are
+      allowed as image sources; that blob is how the dropped file is decoded.
     -->
     <meta
       http-equiv="Content-Security-Policy"
@@ -25,183 +24,207 @@
     <meta property="og:title" content="Carousel Splitter — one wide image, edge-matched slides" />
     <meta
       property="og:description"
-      content="Drop a wide image, swipe the slides, download them. 1:1, 3:4 or 4:5, up to the full resolution of your image. Nothing leaves your browser."
+      content="Drop a wide image, check the cuts, download the slides. 1:1, 3:4 or 4:5 at up to the full resolution of your image. Nothing leaves your browser."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="assets/fonts/instrument-serif-latin-400-normal.woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="assets/fonts/schibsted-grotesk-latin-400-normal.woff2"
-      crossorigin
-    />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-latin-700-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin-400-normal.woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/styles.css" />
     <script type="module" src="assets/js/app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#tool">Skip to the tool</a>
+    <a class="skip" href="#stage">Skip to the artwork</a>
 
-    <header class="top">
-      <a class="top__brand" href="./" aria-label="Back to the top">
-        <span class="top__mark" aria-hidden="true"></span>
-        Carousel splitter
-      </a>
+    <div class="frame">
+      <!-- ── title block: what this is, and the one promise ─────────── -->
+      <header class="block">
+        <div class="block__top">
+          <p class="block__no">Sheet 01 / Carousel</p>
+          <p class="block__local" title="connect-src 'none' — this page cannot make a network request">
+            <span aria-hidden="true"></span>No upload
+          </p>
+        </div>
 
-      <p
-        class="top__local"
-        title="connect-src 'none' — no network requests are possible from this page"
-      >
-        <span class="top__led" aria-hidden="true"></span>
-        Nothing leaves this tab
-      </p>
-    </header>
-
-    <main class="stage" id="tool">
-      <!-- ── empty state ────────────────────────────────────────────── -->
-      <section class="intro" id="intro" aria-labelledby="intro-title">
-        <h1 class="intro__title" id="intro-title">
-          One wide image,<br /><em>edge to edge.</em>
+        <h1 class="block__title">
+          Split<span class="block__dot">.</span>
         </h1>
 
-        <div
-          class="drop"
-          id="drop"
-          role="button"
-          tabindex="0"
-          aria-label="Drop a wide image, or press Enter to choose a file"
-        >
-          <span class="drop__rule" aria-hidden="true"></span>
-          <span class="drop__glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 16V4.6m0 0L7.4 9.2M12 4.6l4.6 4.6" />
-              <path d="M3.8 15.4v2.4a1.8 1.8 0 0 0 1.8 1.8h12.8a1.8 1.8 0 0 0 1.8-1.8v-2.4" />
-            </svg>
-          </span>
-          <span class="drop__label">Drop a wide image</span>
-          <span class="drop__hint">or <u>browse</u> · paste with <kbd>⌘V</kbd> · JPEG, PNG, WebP</span>
-          <span class="drop__rule" aria-hidden="true"></span>
-        </div>
-
-        <p class="intro__note">
-          Cut into slides that line up across the swipe — up to the full resolution of your image.
-        </p>
-      </section>
-
-      <!-- ── loaded state ───────────────────────────────────────────── -->
-      <section class="editor" id="editor" aria-labelledby="editor-title" hidden>
-        <h2 class="visually-hidden" id="editor-title">Carousel controls and preview</h2>
-
-        <p class="visually-hidden" id="status" aria-live="polite" role="status"></p>
-
-        <div class="controls" role="group" aria-label="Slide settings">
-          <div class="ctl ctl--count">
-            <span class="ctl__key" id="count-key">Slides</span>
-            <div class="seg" role="radiogroup" aria-labelledby="count-key">
-              <button type="button" data-count="2" role="radio" aria-checked="false">2</button>
-              <button type="button" data-count="3" role="radio" aria-checked="true">3</button>
-              <button type="button" data-count="4" role="radio" aria-checked="false">4</button>
-              <button type="button" data-count="5" role="radio" aria-checked="false">5</button>
-              <button type="button" data-count="6" role="radio" aria-checked="false">6</button>
-              <button type="button" data-count="8" role="radio" aria-checked="false">8</button>
-              <button type="button" data-count="10" role="radio" aria-checked="false">10</button>
-            </div>
-          </div>
-
-          <div class="ctl ctl--ratio">
-            <span class="ctl__key" id="ratio-key">Ratio</span>
-            <div class="seg" role="radiogroup" aria-labelledby="ratio-key">
-              <button type="button" data-ratio="square" role="radio" aria-checked="false">
-                <span class="seg__shape" aria-hidden="true"></span>1:1
-              </button>
-              <button type="button" data-ratio="threeFour" role="radio" aria-checked="false">
-                <span class="seg__shape seg__shape--mid" aria-hidden="true"></span>3:4
-              </button>
-              <button type="button" data-ratio="fourFive" role="radio" aria-checked="true">
-                <span class="seg__shape seg__shape--tall" aria-hidden="true"></span>4:5
-              </button>
-            </div>
-          </div>
-
-          <div class="ctl ctl--res">
-            <span class="ctl__key" id="res-key">Resolution</span>
-            <div class="seg" role="radiogroup" aria-labelledby="res-key">
-              <button type="button" data-tier="max" role="radio" aria-checked="true" title="Every pixel your image can supply">
-                Max
-              </button>
-              <button type="button" data-tier="hd" role="radio" aria-checked="false" title="1080 px on the short edge">
-                1080
-              </button>
-              <button type="button" data-tier="uhd" role="radio" aria-checked="false" title="4K tier">
-                4K
-              </button>
-              <button type="button" data-tier="k8" role="radio" aria-checked="false" title="8K tier">
-                8K
-              </button>
-            </div>
-          </div>
-
-          <div class="ctl ctl--format">
-            <span class="ctl__key" id="format-key">File</span>
-            <div class="seg" role="radiogroup" aria-labelledby="format-key">
-              <button type="button" data-format="png" role="radio" aria-checked="true">PNG</button>
-              <button type="button" data-format="jpg" role="radio" aria-checked="false">JPEG</button>
-            </div>
-          </div>
-
-          <button type="button" class="ctl--change" id="change">Change image</button>
-        </div>
-
-        <div class="board">
-          <ol class="reel" id="reel" tabindex="0" aria-label="Carousel slides, scroll sideways to browse"></ol>
-
-          <div class="board__bar">
-            <p class="board__index num" id="index" aria-hidden="true">1 / 3</p>
-            <p class="board__dims num" id="dims" aria-hidden="true">1080 × 1350 · each slide</p>
-          </div>
-        </div>
-
-        <div class="act">
-          <button type="button" class="act__primary" id="download-zip">
-            <span id="zip-label">Download 3 slides</span>
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M10 3.8v8.4m0 0 3.3-3.3M10 12.2 6.7 8.9" />
-              <path d="M3.8 14.4v1.2a1.8 1.8 0 0 0 1.8 1.8h8.8a1.8 1.8 0 0 0 1.8-1.8v-1.2" />
-            </svg>
-          </button>
-          <button type="button" class="act__quiet" id="download-one">
-            Download slide <span class="num" id="one-label">1</span>
-          </button>
-        </div>
-
-        <p class="fineprint" id="fineprint">
-          <span id="crop-note">—</span> · <span id="size-note">—</span>
+        <p class="block__sub">
+          One wide image, cut into slides that line up edge to edge as people swipe.
         </p>
 
-        <p class="error" id="error" role="alert" hidden></p>
-      </section>
+        <dl class="spec">
+          <div>
+            <dt>Input</dt>
+            <dd id="spec-input">JPEG · PNG · WebP</dd>
+          </div>
+          <div>
+            <dt>Ratios</dt>
+            <dd>1:1 · 3:4 · 4:5</dd>
+          </div>
+          <div>
+            <dt>Output</dt>
+            <dd id="spec-output">up to the source</dd>
+          </div>
+          <div>
+            <dt>Slides</dt>
+            <dd id="spec-slides">3</dd>
+          </div>
+          <div>
+            <dt>Trim</dt>
+            <dd id="spec-trim">none yet</dd>
+          </div>
+        </dl>
 
-      <p class="error error--intro" id="error-intro" role="alert" hidden></p>
-    </main>
+        <p class="block__note">
+          Sliced with the canvas API in this tab. No account, no cookies, no network
+          call possible.
+        </p>
+      </header>
+
+      <!-- ── the stage ─────────────────────────────────────────────── -->
+      <main class="stage" id="stage">
+        <div class="stage__rule" aria-hidden="true">
+          <span class="stage__rule-key">Trim area</span>
+          <span class="tick" id="tick-left" aria-hidden="true"></span>
+          <span class="tick" id="tick-right" aria-hidden="true"></span>
+        </div>
+
+        <!-- empty -->
+        <section class="empty" id="empty" aria-label="Start">
+          <div
+            class="plate"
+            id="plate"
+            role="button"
+            tabindex="0"
+            aria-label="Drop a wide image, or press Enter to choose one"
+          >
+            <span class="plate__corner plate__corner--tl" aria-hidden="true"></span>
+            <span class="plate__corner plate__corner--tr" aria-hidden="true"></span>
+            <span class="plate__corner plate__corner--bl" aria-hidden="true"></span>
+            <span class="plate__corner plate__corner--br" aria-hidden="true"></span>
+
+            <span class="plate__arrow" aria-hidden="true">
+              <svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.25">
+                <path d="M22 34V12" />
+                <path d="M15.5 18.5 22 12l6.5 6.5" />
+              </svg>
+            </span>
+            <span class="plate__label">Drop a wide image</span>
+            <span class="plate__hint">or <u>browse</u> · paste <kbd>⌘V</kbd></span>
+            <span class="plate__formats">JPEG · PNG · WebP · up to 30 MB</span>
+          </div>
+          <p class="error" id="error-empty" role="alert" hidden></p>
+        </section>
+
+        <!-- loaded -->
+        <section class="work" id="work" aria-labelledby="work-title" hidden>
+          <h2 class="visually-hidden" id="work-title">Slides and export settings</h2>
+          <p class="visually-hidden" id="status" aria-live="polite" role="status"></p>
+
+          <!-- the artwork: real slides, snapped, swipeable -->
+          <div class="art">
+            <div class="art__scroll" id="scroll">
+              <ol class="reel" id="reel" tabindex="0" aria-label="Slides, scroll sideways to check every cut"></ol>
+            </div>
+
+            <!-- live dimension line under the artwork -->
+            <div class="dim" aria-hidden="true">
+              <span class="dim__cap"></span>
+              <span class="dim__line"></span>
+              <span class="dim__label num" id="dim-label">3240 × 1350</span>
+              <span class="dim__line"></span>
+              <span class="dim__cap"></span>
+            </div>
+          </div>
+
+          <!-- settings: a technical strip, not a form -->
+          <div class="bar" role="group" aria-label="Settings">
+            <div class="set">
+              <span class="set__key" id="k-slides">Slides</span>
+              <div class="seg" role="radiogroup" aria-labelledby="k-slides">
+                <button type="button" data-count="2" role="radio" aria-checked="false">2</button>
+                <button type="button" data-count="3" role="radio" aria-checked="true">3</button>
+                <button type="button" data-count="4" role="radio" aria-checked="false">4</button>
+                <button type="button" data-count="5" role="radio" aria-checked="false">5</button>
+                <button type="button" data-count="6" role="radio" aria-checked="false">6</button>
+                <button type="button" data-count="8" role="radio" aria-checked="false">8</button>
+                <button type="button" data-count="10" role="radio" aria-checked="false">10</button>
+              </div>
+            </div>
+
+            <div class="set">
+              <span class="set__key" id="k-ratio">Ratio</span>
+              <div class="seg" role="radiogroup" aria-labelledby="k-ratio">
+                <button type="button" data-ratio="square" role="radio" aria-checked="false">
+                  <i class="glyph glyph--1" aria-hidden="true"></i>1:1
+                </button>
+                <button type="button" data-ratio="threeFour" role="radio" aria-checked="false">
+                  <i class="glyph glyph--34" aria-hidden="true"></i>3:4
+                </button>
+                <button type="button" data-ratio="fourFive" role="radio" aria-checked="true">
+                  <i class="glyph glyph--45" aria-hidden="true"></i>4:5
+                </button>
+              </div>
+            </div>
+
+            <div class="set">
+              <span class="set__key" id="k-res">Resolution</span>
+              <div class="seg" role="radiogroup" aria-labelledby="k-res">
+                <button type="button" data-tier="max" role="radio" aria-checked="true" title="Every pixel your image can supply">Max</button>
+                <button type="button" data-tier="hd" role="radio" aria-checked="false" title="1080 px short edge">1080</button>
+                <button type="button" data-tier="uhd" role="radio" aria-checked="false" title="4K tier">4K</button>
+                <button type="button" data-tier="k8" role="radio" aria-checked="false" title="8K tier">8K</button>
+              </div>
+            </div>
+
+            <div class="set">
+              <span class="set__key" id="k-file">File</span>
+              <div class="seg" role="radiogroup" aria-labelledby="k-file">
+                <button type="button" data-format="png" role="radio" aria-checked="true">PNG</button>
+                <button type="button" data-format="jpg" role="radio" aria-checked="false">JPEG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- export: the one action, plus a quiet second -->
+          <div class="go">
+            <button type="button" class="go__primary" id="download-zip">
+              <span id="zip-label">Download 3 slides</span>
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.6v8.2m0 0L4.6 7.4M8 10.8l3.4-3.4" />
+                <path d="M2.6 12.6h10.8" />
+              </svg>
+            </button>
+            <button type="button" class="go__quiet" id="download-one">
+              Slide <span class="num" id="one-label">1</span>
+            </button>
+            <button type="button" class="go__quiet go__quiet--end" id="change">Change image</button>
+          </div>
+
+          <p class="readout" id="readout">
+            <span id="out-dims">—</span>
+            <span class="readout__sep" aria-hidden="true">/</span>
+            <span id="out-size">—</span>
+            <span class="readout__sep" aria-hidden="true">/</span>
+            <span id="out-note">—</span>
+          </p>
+
+          <p class="error" id="error" role="alert" hidden></p>
+        </section>
+      </main>
+    </div>
 
     <footer class="foot">
-      <p class="foot__how">
-        <span><b>1</b> Drop a panorama</span>
-        <span><b>2</b> Swipe to check the join</span>
-        <span><b>3</b> Download the set</span>
+      <p class="foot__steps">
+        <span><b>1</b>Drop a panorama</span>
+        <span><b>2</b>Swipe to check every cut</span>
+        <span><b>3</b>Download the set</span>
       </p>
-      <p class="foot__privacy">
-        Sliced with the canvas API in this tab. No upload, no account, no cookies —
-        and <code>connect-src 'none'</code> in the page policy makes a network call impossible.
+      <p class="foot__policy">
+        <code>connect-src 'none'</code> — a network call from this page is impossible.
       </p>
-      <p class="foot__meta">2026</p>
     </footer>
 
     <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
