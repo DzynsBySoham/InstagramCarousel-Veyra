@@ -47,7 +47,25 @@ The inverse is not "brutalism" or "quirky" — it is **decisions**: a typeface
 chosen for a reason, one accent that means something, a layout whose asymmetry
 carries information, and copy that only claims what is true.
 
-## 3. The rules this build follows
+## 3. What was actually used as the reference
+
+Not a product's design system. The brief was the work designers post on
+Pinterest — palette boards, editorial web mock-ups, brand studies — so those
+were collected and read for the shared vocabulary rather than any single brand's
+tokens. What recurs across them:
+
+| Device | How it appears here |
+| --- | --- |
+| Warm paper ground, never `#FFF` | `#F2EFE6` page, `#FBFAF6` plate |
+| One high-contrast serif for the big line only | Fraunces 300, three places |
+| Tiny uppercase labels, widely tracked | `9.5px / 600 / 0.13em` |
+| Hairlines instead of boxes | 40–46px rows, one rule between |
+| Neutral chips for choices | selected pill fills with ink, not colour |
+| Generous negative space | `clamp()` padding, 15ch measure |
+| One muted accent, almost nowhere | terracotta: one button, one mark |
+| Soft geometry, no sharp corners | 14 / 8 / pill |
+
+## 4. The rules this build follows
 
 1. **No forbidden typeface.** Three faces, each with a stated job (§5).
 2. **No gradient, no blur, no glass.** Flat surfaces, one shadow per elevation.
@@ -63,54 +81,59 @@ carries information, and copy that only claims what is true.
 9. **Motion is causal.** Things move because something happened, not on a loop.
 10. **`prefers-reduced-motion` is a kill switch**, not a suggestion.
 
-## 4. Why this palette
+## 5. Why this palette
 
-The subject is photographic: the user's artwork fills the page after they drop
-it. A brightly coloured interface would fight it, and a pure-white one would
-make the artwork look like a screenshot.
+The reference point is not a product's design system. It is the kind of work
+designers post and collect on Pinterest: palette boards, editorial web mock-ups,
+brand studies. Read a few dozen of them and the shared vocabulary is obvious.
 
-The first pass used a warm clay on warm paper. It read as an editorial page,
-but the warmth competed with the artwork: orange and cream make every photo sit
-in a colour cast, and a warm accent at 11px looks slightly muddy. The second
-pass cools everything down and keeps exactly one voice.
+- **Warm paper, never screen white.** Bone and cream, not `#FFF`. The boards are
+  photographed on paper, and a warm ground makes photographs sit in the page
+  instead of on top of it.
+- **Near-black text with a warm bias**, not pure black. `#2A2723`, so the ink and
+  the paper belong to the same family.
+- **One muted accent, used almost nowhere.** Terracotta at hue 13, deep enough to
+  carry white text (6.4:1) and quiet enough to sit on cream without shouting.
+- **Tiny uppercase, widely tracked labels.** `9.5px / 600 / 0.13em`. This single
+  device does more to make a layout read as *designed* than any other, and it
+  costs nothing.
+- **Generous air, few rules.** The gap does the separating work; hairline borders
+  appear only where two things would otherwise merge.
 
-- **Paper `#FAFAF8`** — porcelain, not cream. Cool enough to disappear.
-- **Pit `#E9EAE6`** — the only filled area, and it sits *behind* the slides.
-  It gives the artwork an edge without drawing a border around it.
-- **Ink `#14171A`** — not `#000`. A black with a trace of blue in it, so it
-  belongs to the same family as the paper.
-- **Slate `#3F6B7D`** — hue 197°, a quiet petrol blue. It is the one saturated
-  colour in the file, and it means "you chose this" or "this is the action".
-  Contrast: 5.6:1 on paper, 5.6:1 for white text on its own fill.
-- **One green dot** `#4F8A5B`, 4px in the masthead. It is the only other hue,
-  and it is a fact, not decoration: nothing is leaving the tab.
+Concretely: paper `#F2EFE6`, plate `#FBFAF6`, pit `#E9E4D6`, ink `#2A2723`,
+neutral `#655F56`, terracotta `#9E3D22`. Every pair measured: the quietest grey
+clears 4.5:1 on all three surfaces, white on terracotta is 6.4:1.
 
-The selected state is a **tint plus a hairline**, never a solid fill. A black
-chip in a white row is the heaviest thing on a settings panel, and it pulls the
-eye away from the artwork — which is the only thing worth looking at.
+**Two earlier attempts, both rejected by the person using it.** The first was a
+warm clay `#B4412A` on cream — too close to the paper, muddy at label sizes. The
+second was a cool slate `#3F6B7D` on porcelain — clean, but cold, and it read as
+a product UI rather than a designed page. Warm paper with one deep terracotta is
+the version that carries both.
 
-Every text colour was measured against every surface it lands on, not just the
-page background: `#646A6F` (5.2:1 on paper) is the quietest grey, and it still
-clears 4.5:1 on the pit behind the slides.
+The selected state is a **neutral chip**, not a colour tint, so the accent is
+spent entirely on the one action. A coloured control row competes with the
+artwork, which is the only thing on the page worth looking at.
 
-## 5. Why these typefaces
+## 6. Why these typefaces
 
-- **Gabarito 500/600/700** — headings and control labels. A geometric sans with
-  unusually open curves and a warm, slightly rounded finish. It has enough
-  character to be a choice and not so much that it becomes the subject. Its
-  numerals at small sizes stay legible where a neutral grotesque goes grey.
+- **Fraunces 300** — the display line, the plate label, the wordmark. A
+  high-contrast serif with a slightly wonky warmth; at 300 weight and 29–46px it
+  is a magazine masthead. It is used in three places and nowhere else, so it
+  reads as a voice rather than a default.
+- **Gabarito 500/600/700** — control labels, buttons, micro-labels. A warm
+  geometric that holds up at 9.5px with wide tracking, which is where most
+  geometrics fall apart.
 - **Onest 400/500** — running text. Low contrast, generous x-height, comfortable
   at 13–15px on a phone. Its job is to disappear.
-- **Familjen Grotesk 400/500** — numerals only. Drawn with a slightly condensed,
-  typewriter-adjacent skeleton that makes `1080 × 1440` look measured. Paired
-  with `font-variant-numeric: tabular-nums` so the readout does not jitter as it
-  updates.
+- **Familjen Grotesk 400/500** — numerals only, with `tabular-nums` so the
+  readout does not jitter as it updates. This is the one place where a technical
+  face is right: the numbers are measurements.
 
-All three are self-hosted (7 woff2, 120 KB total), subset to Latin, served with
-`font-display: swap`. Nothing is fetched from a font CDN — which the
-Content-Security-Policy would block anyway.
+Four faces sounds like a lot; the load is 160 KB of woff2, self-hosted and
+subset, and each face appears in a small, fixed set of roles. Nothing is fetched
+from a font CDN, which the Content-Security-Policy would block anyway.
 
-## 6. Why the page is shaped this way
+## 7. Why the page is shaped this way
 
 The first version of this page failed on a phone: a giant display word in the
 top-left ran under the iOS status bar, four boxed control rows read as a
@@ -121,8 +144,8 @@ The rebuild starts from the constraint rather than the composition:
 - **It has to work at 320px wide with a notch.** The masthead is 13px, sits
   below `env(safe-area-inset-top)`, and the tallest thing on screen is the
   artwork once there is one.
-- **Settings are words on hairlines.** Four rows of 40–46px: a small label, then
-  the options as bare text that tints when chosen. Targets are 34px and each
+- **Settings are words on hairlines.** Four rows of 40–46px: a small uppercase
+  label, then the options as neutral pills that fill in when chosen. Targets are 34px and each
   group is one tab stop, with arrow keys and Home/End moving inside it — seven
   counts should not cost seven presses of Tab. At 900px the four rows become a
   two-column grid, which is a layout change rather than a re-skin.
@@ -140,7 +163,7 @@ The rebuild starts from the constraint rather than the composition:
   the rows tighten, and the artwork shrinks, because a phone in landscape is
   still a phone.
 
-## 7. What was rejected, and why
+## 8. What was rejected, and why
 
 - **A giant display word.** Collides with the status bar, reads as shouting, and
   makes the page about the typeface instead of the image.
@@ -148,8 +171,9 @@ The rebuild starts from the constraint rather than the composition:
   into the loudest element on the page.
 - **A specification table.** It restated numbers the readout already gives.
 - **A warm clay accent on warm paper.** Pleasant on its own, but it put a colour
-  cast on every photo and looked muddy at label sizes. Replaced with porcelain
-  and slate.
+  cast on every photo and looked muddy at label sizes.
+- **Cool porcelain and slate.** Clean, and the wrong temperature: it reads as a
+  product UI, not a designed page. Warm paper with one deep terracotta instead.
 - **Tabs for "Seam check" and "Slides".** One view is enough; the reel is the
   check.
 - **A sidebar repeating the controls.** Two places to change one setting is a
@@ -157,7 +181,7 @@ The rebuild starts from the constraint rather than the composition:
 - **JSZip, React, Vite, TypeScript.** The whole tool is three files and a canvas.
   A dependency would be a liability here, not a convenience.
 
-## 8. How it was verified
+## 9. How it was verified
 
 No headless browser was available in the build sandbox (the shipped Chromium
 could not load a modern NSS), so verification was done three ways:
@@ -169,8 +193,9 @@ could not load a modern NSS), so verification was done three ways:
    measures the seam: adjacent slides agree to 0.00e+0 px at every tier.
 3. **Real font metrics** via `opentype.js` on the shipped woff2 files, to check
    that every line of text fits its column at 320px rather than assuming it.
-   This is how a 14.5px subtitle that needed 292px in a 284px column was caught,
-   and how the seven-count row was sized to give 32px targets at 320px.
+   This is how the seven-count row was sized to give 32px targets at 320px, and
+   how the serif display line was checked to break at the right place rather
+   than wrap somewhere awkward.
 
 The privacy claim is tested the same way, not asserted in prose: zero attempted
 network calls during load, re-crop, ratio change and export; every object URL a

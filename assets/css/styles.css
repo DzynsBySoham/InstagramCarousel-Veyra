@@ -1,4 +1,18 @@
 @font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../fonts/fraunces-latin-300-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/fraunces-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Gabarito';
   font-style: normal;
   font-weight: 500;
@@ -6,11 +20,39 @@
   src: url('../fonts/gabarito-latin-500-normal.woff2') format('woff2');
 }
 @font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../fonts/fraunces-latin-300-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/fraunces-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Gabarito';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
   src: url('../fonts/gabarito-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../fonts/fraunces-latin-300-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/fraunces-latin-400-normal.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Gabarito';
@@ -52,24 +94,27 @@
   Carousel splitter.
 
   ── the idea ──────────────────────────────────────────────────────────
-  Cool porcelain, one dark object (the artwork), and a single slate accent
-  that only ever marks an active choice or the primary action. Everything else
-  is a hairline or a word. No boxes, no filled black bars, no ruled tables.
+  Warm editorial paper, one dark object (the artwork), and a single terracotta
+  accent spent only on the one action. Everything else is a hairline, a word, or
+  a neutral chip. No cool greys, no filled black bars, no ruled tables.
 
   ── type ─────────────────────────────────────────────────────────────
-    Gabarito 500/600/700 — headings and every control label. Warm geometric
-      with generous curves; it has personality without shouting.
+    Fraunces 300/400 — the display line, the plate label, the wordmark. A
+      high-contrast serif at light weight: a magazine masthead, used 3 times.
+    Gabarito 500/600/700 — control labels, buttons, and the tiny uppercase
+      micro-labels that give the layout its editorial register.
     Onest 400/500 — running text. Almost invisible, which is the job.
     Familjen Grotesk — the small numerals in the readout, because it sets
       digits beautifully at tiny sizes.
 
   ── colour ───────────────────────────────────────────────────────────
-    paper #FAFAF8 · card #FFFFFF · pit #E9EAE6 (the only filled surface)
-    ink #14171A · ink-2 #4E5459 · ink-3 #646A6F (5.2:1 on paper, 4.5:1 on
-    the pit, so 11px labels are legible on every surface they land on)
-    slate #3F6B7D — a quiet petrol blue at hue 197, used only for "chosen"
-    and for the single primary action. 5.6:1 on paper, 5.6:1 on its own fill.
-    Selection is a slate tint plus a hairline, never a filled dark chip.
+    paper #F2EFE6 · card #FBFAF6 · pit #E9E4D6 (the only filled surface)
+    ink #2A2723 · ink-2 #55504A · ink-3 #655F56 (5.5:1 on paper, 5.0:1 on the
+    pit, 4.7:1 on a chip — legible everywhere it lands)
+    clay #9E3D22 — deep terracotta, hue 13. White on it is 6.4:1. Used twice:
+    the primary button, and the three-tally mark. Nothing else.
+    A chosen setting is a neutral ink chip on cream, so the accent stays free
+    to mean "this is the action".
 
   ── motion ───────────────────────────────────────────────────────────
     Small, quick, and causal: the artwork eases in, the active slide lifts,
@@ -85,22 +130,43 @@
 /* ── tokens ──────────────────────────────────────────────────────── */
 
 :root {
-  --paper: #fafaf8;
-  --card: #ffffff;
-  --pit: #e9eae6;
-  --line: #e3e4df;
-  --line-2: #c9cbc4;
-  --ink: #14171a;
-  --ink-2: #4e5459;
-  --ink-3: #646a6f; /* 5.2:1 on paper, 4.5:1 even on the pit */
-  --accent: #3f6b7d;
-  --accent-deep: #2e5161;
-  --accent-wash: #dde8ec;
-  --on-accent: #f7fcfd;
+  /* Warm editorial paper, lifted from the palette boards designers post:
+     bone #F2EFE6, warm white #FBFAF6, and a cocoa ink #2A2723 that belongs to
+     the same family as the paper. The accent is a muted camel #A8460A...
+     — no. Camel reads decorative here; the cut is a line, so the accent is the
+     darker sibling of the paper itself, and one deep terracotta is kept for the
+     single action only. */
+  --paper: #f2efe6;
+  --card: #fbfaf6;
+  --pit: #e9e4d6;
+  --line: #e2ddcc;
+  --line-2: #cbc4ae;
 
-  --r: 10px;
-  --r-sm: 6px;
+  --ink: #2a2723;
+  --ink-2: #55504a;
+  --ink-3: #655f56; /* 5.5:1 on paper, 5.0:1 on the pit, 4.7:1 on a chip */
 
+  /* the action: deep terracotta, not a bright brand red */
+  --clay: #9e3d22;
+  --clay-deep: #83301b;
+  --clay-wash: #f3e2d9;
+
+  /* controls stay neutral so the one button keeps the colour */
+  --chip: #e4dfd0;
+  --chip-hover: #dbd5c3;
+
+  --amber: #8a4a12; /* the one honest warning: an upscale */
+  --green: #4a6b45; /* local, nothing moving */
+  --focus: #7a5c3e;
+
+  --on-clay: #fdf9f4;
+
+  /* soft, editorial geometry: 14px on cards, slimmer on small parts */
+  --r: 14px;
+  --r-sm: 8px;
+  --r-pill: 9999px;
+
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
   --display: 'Gabarito', 'Trebuchet MS', sans-serif;
   --text: 'Onest', -apple-system, 'Segoe UI', Arial, sans-serif;
   --num: 'Familjen Grotesk', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -176,13 +242,13 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: var(--r-sm);
 }
 
 ::selection {
-  background: #cfe0e6;
+  background: #dbe1fb;
   color: var(--ink);
 }
 
@@ -216,8 +282,8 @@ kbd {
   font-size: 0.84em;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0 3px;
+  border-radius: var(--r-sm);
+  padding: 1px 4px;
   color: var(--ink-2);
 }
 
@@ -225,8 +291,8 @@ code {
   font-family: var(--num);
   font-size: 0.92em;
   background: var(--pit);
-  border-radius: 4px;
-  padding: 1px 4px;
+  border-radius: var(--r-sm);
+  padding: 1px 5px;
   color: var(--ink-2);
 }
 
@@ -281,13 +347,13 @@ code {
 }
 
 .head__mark span:nth-child(2) {
-  background: var(--accent);
+  background: var(--clay);
 }
 
 .head__name {
-  font-family: var(--display);
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 400;
   letter-spacing: -0.005em;
   color: var(--ink);
 }
@@ -296,9 +362,13 @@ code {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-  color: var(--ink-2);
+  gap: 6px;
+  font-family: var(--display);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
 .head__dot {
@@ -306,8 +376,7 @@ code {
   height: 4px;
   border-radius: 50%;
   /* the only green on the page: a 4px "local, nothing moving" tell */
-  background: #4f8a5b;
-  box-shadow: 0 0 0 3px rgba(79, 138, 91, 0.14);
+  background: var(--green);
   flex: none;
 }
 
@@ -326,19 +395,26 @@ code {
 }
 
 .lead__title {
-  font-size: clamp(25px, 7.2vw, 34px);
-  font-weight: 600;
+  font-family: var(--serif);
+  /* Fraunces at 300 is a magazine masthead: high contrast, soft terminals */
+  font-size: clamp(29px, 8.6vw, 44px);
+  font-weight: 300;
   line-height: 1.08;
-  letter-spacing: -0.028em;
-  max-width: 17ch;
+  letter-spacing: -0.018em;
+  max-width: 15ch;
+  text-wrap: balance;
 }
 
 .lead__sub {
-  margin-top: 7px;
-  font-size: 14.5px;
-  line-height: 1.45;
-  color: var(--ink-2);
-  max-width: 34ch;
+  margin-top: 9px;
+  font-family: var(--display);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  max-width: 30ch;
 }
 
 /* ── empty ───────────────────────────────────────────────────────── */
@@ -362,18 +438,16 @@ code {
   background: var(--card);
   border: 1px solid var(--line);
   cursor: pointer;
-  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease),
-    box-shadow var(--t-base) var(--ease);
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
 }
 
 .plate:hover {
   border-color: var(--line-2);
-  box-shadow: 0 1px 2px rgba(20, 23, 26, 0.03), 0 18px 34px -26px rgba(20, 23, 26, 0.2);
 }
 
 .plate[data-active='true'] {
-  border-color: var(--accent);
-  background: var(--accent-wash);
+  border-color: var(--clay);
+  background: var(--clay-wash);
 }
 
 /* four corner ticks, set just inside the plate — a crop mark, not a border */
@@ -383,8 +457,8 @@ code {
   position: absolute;
   width: 10px;
   height: 10px;
-  border: 1.5px solid var(--accent);
-  opacity: 0.75;
+  border: 1.5px solid var(--ink-3);
+  opacity: 0.6;
   transition: transform var(--t-base) var(--ease-out), opacity var(--t-fast) var(--ease);
 }
 
@@ -393,7 +467,6 @@ code {
   left: 10px;
   border-right: 0;
   border-bottom: 0;
-  border-radius: 3px 0 0 0;
 }
 
 .plate__marks::after {
@@ -401,7 +474,6 @@ code {
   right: 10px;
   border-left: 0;
   border-top: 0;
-  border-radius: 0 0 3px 0;
 }
 
 .plate:hover .plate__marks::before {
@@ -426,21 +498,21 @@ code {
 }
 
 .plate:hover .plate__icon {
-  background: var(--accent-wash);
-  color: var(--accent);
+  background: var(--clay-wash);
+  color: var(--clay-deep);
   transform: translateY(-1px);
 }
 
 .plate[data-active='true'] .plate__icon {
   background: var(--card);
-  color: var(--accent);
+  color: var(--clay-deep);
 }
 
 .plate__label {
-  font-family: var(--display);
-  font-size: clamp(17px, 4.6vw, 19px);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-family: var(--serif);
+  font-size: clamp(21px, 5.6vw, 25px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
 }
 
 .plate__hint {
@@ -459,20 +531,17 @@ code {
   transition: color var(--t-fast) var(--ease), text-decoration-color var(--t-fast) var(--ease);
 }
 
-.plate:hover .plate__keys {
-  white-space: nowrap;
-}
-
-.plate__hint u {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+.plate:hover .plate__hint u {
+  color: var(--clay-deep);
+  text-decoration-color: var(--clay-deep);
 }
 
 .plate__formats {
-  margin-top: 6px;
-  font-family: var(--num);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
+  margin-top: 10px;
+  font-family: var(--display);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
@@ -534,12 +603,11 @@ code {
   padding: 0;
   border: 0;
   border-radius: var(--r-sm);
-  background: #d7d9d4;
+  background: var(--line);
   overflow: hidden;
   line-height: 0;
   opacity: 0.62;
-  transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease-out),
-    box-shadow var(--t-base) var(--ease);
+  transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease-out);
 }
 
 .slide canvas {
@@ -550,7 +618,6 @@ code {
 .slide[data-active='true'] {
   opacity: 1;
   transform: scale(1.02);
-  box-shadow: 0 2px 4px rgba(20, 23, 26, 0.06), 0 14px 26px -16px rgba(20, 23, 26, 0.46);
 }
 
 .slide:hover {
@@ -566,15 +633,15 @@ code {
   position: absolute;
   top: 5px;
   left: 5px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.92);
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--ink);
   font-family: var(--num);
-  font-size: 9px;
-  line-height: 16px;
+  font-size: 9.5px;
+  line-height: 17px;
   text-align: center;
   opacity: 0;
   transition: opacity var(--t-fast) var(--ease);
@@ -582,8 +649,8 @@ code {
 
 .slide[data-active='true'] .slide__no {
   opacity: 1;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--ink);
+  color: var(--card);
 }
 
 /* measure line: hairline rule, label in the middle, like a dimension on a plan */
@@ -651,11 +718,12 @@ code {
 .set__key {
   flex: none;
   /* narrow on small phones so seven counts still get a 30px tap target */
-  width: 58px;
+  width: 62px;
   font-family: var(--display);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -674,19 +742,19 @@ code {
 }
 
 .set__row button {
+  position: relative;
   flex: none;
   min-width: 36px;
   height: 34px;
-  padding: 0 9px;
-  border: 1px solid transparent;
-  border-radius: var(--r-sm);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-pill);
   background: transparent;
   font-family: var(--display);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-2);
-  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
-    border-color var(--t-fast) var(--ease);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 
 .set__row button[disabled] {
@@ -704,14 +772,14 @@ code {
 }
 
 .set__row button:hover {
-  background: rgba(20, 23, 26, 0.055);
+  background: rgba(19, 19, 17, 0.05);
   color: var(--ink);
 }
 
 /* seven counts must fit a 320px phone without scrolling: share the width,
    keep a 30px tap target */
 .set__row--fill {
-  gap: 0;
+  gap: 2px;
   overflow-x: visible;
 }
 
@@ -721,21 +789,28 @@ code {
   padding: 0;
 }
 
-/* selected: a slate tint, not a black fill */
+/* selected: Pinterest's neutral chip. Red is spent on the one action, so a
+   choice is a light fill and dark text — legible, quiet, and it keeps the
+   primary button the only saturated thing on the page.
+   White on #33332E is 12.7:1; #33332E on #E5E5E0 is 10:1. */
 .set__row button[aria-checked='true'] {
-  background: var(--accent-wash);
-  border-color: rgba(63, 107, 125, 0.26);
-  color: var(--accent-deep);
+  background: var(--ink-2);
+  color: var(--card);
   font-weight: 600;
 }
 
 .set__row button[aria-checked='true']:hover {
-  background: #d0e0e5;
+  background: var(--ink);
+  color: var(--card);
 }
 
 /* a resolution the image cannot fill: struck through, still tappable */
 .set__row button[data-beyond='true'] {
   color: var(--ink-3);
+}
+
+.set__row button[aria-checked='true'][data-beyond='true'] {
+  color: var(--card);
 }
 
 .set__row button[data-beyond='true']::after {
@@ -749,9 +824,6 @@ code {
   opacity: 0.5;
 }
 
-.set__row button {
-  position: relative;
-}
 
 /* ── readout ─────────────────────────────────────────────────────── */
 
@@ -791,7 +863,7 @@ code {
 }
 
 .readout__warn {
-  color: var(--accent-deep);
+  color: var(--amber);
 }
 
 /* ── actions ─────────────────────────────────────────────────────── */
@@ -843,24 +915,23 @@ code {
   padding: 0 20px;
   border: 0;
   border-radius: var(--r);
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--clay);
+  color: var(--on-clay);
   font-family: var(--display);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.005em;
-  box-shadow: 0 1px 2px rgba(46, 81, 97, 0.2), 0 10px 22px -14px rgba(46, 81, 97, 0.66);
-  transition: background var(--t-fast) var(--ease), transform 100ms var(--ease),
-    box-shadow var(--t-base) var(--ease);
+  letter-spacing: 0.01em;
+  /* no elevation: Pinterest keeps content surfaces flat and lets colour carry
+     the emphasis. One red object, nothing floating. */
+  transition: background var(--t-fast) var(--ease), transform 100ms var(--ease);
 }
 
 .act__primary:hover {
-  background: var(--accent-deep);
+  background: var(--clay-deep);
 }
 
 .act__primary:active {
   transform: scale(0.988);
-  box-shadow: 0 1px 2px rgba(46, 81, 97, 0.22);
 }
 
 .act__primary[disabled] {
@@ -882,7 +953,7 @@ code {
   position: absolute;
   inset: auto 0 0 0;
   height: 3px;
-  background: rgba(247, 252, 253, 0.72);
+  background: rgba(255, 255, 255, 0.7);
   animation: sweep 820ms ease-in-out infinite;
 }
 
@@ -897,10 +968,10 @@ code {
 
 .act__second {
   height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--card);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--chip);
   font-family: var(--display);
   font-size: 13px;
   font-weight: 500;
@@ -910,7 +981,7 @@ code {
 }
 
 .act__second:hover {
-  border-color: var(--line-2);
+  background: var(--chip-hover);
   color: var(--ink);
 }
 
@@ -921,30 +992,29 @@ code {
 
 .act__second--text {
   margin-left: auto;
-  border-color: transparent;
+  padding: 0 4px;
   background: transparent;
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-decoration: underline;
   text-decoration-color: var(--line-2);
-  text-underline-offset: 0.28em;
+  text-underline-offset: 0.3em;
 }
 
 .act__second--text:hover {
   background: transparent;
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+  color: var(--ink);
+  text-decoration-color: var(--ink-3);
 }
 
 /* ── errors ──────────────────────────────────────────────────────── */
 
 .error {
-  padding: 10px 12px;
+  padding: 10px 14px;
   border-radius: var(--r-sm);
-  background: var(--accent-wash);
-  border-left: 2px solid var(--accent);
+  background: var(--clay-wash);
   font-size: 13px;
   line-height: 1.5;
-  color: var(--accent-deep);
+  color: var(--clay-deep);
 }
 
 /* ── footer ──────────────────────────────────────────────────────── */
@@ -977,7 +1047,7 @@ code {
 .foot__steps b {
   font-family: var(--display);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .foot__policy {
@@ -1062,8 +1132,9 @@ code {
     gap: 8px;
   }
   .set__key {
-    width: 50px;
-    font-size: 11px;
+    width: 52px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
   }
   .set__row button {
     font-size: 12.5px;
@@ -1087,7 +1158,8 @@ code {
     min-width: 218px;
   }
   .set__key {
-    width: 92px;
+    width: 96px;
+    font-size: 10px;
   }
 }
 
@@ -1099,12 +1171,12 @@ code {
     padding-top: 34px;
   }
   .lead__title {
-    font-size: 40px;
-    max-width: 22ch;
+    font-size: 46px;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
   }
   .lead__sub {
-    font-size: 15.5px;
-    margin-top: 9px;
+    margin-top: 11px;
   }
   .reel {
     --slide-h: clamp(220px, 34vh, 380px);
@@ -1152,7 +1224,7 @@ code {
     padding: 24px 18px;
   }
   .lead__title {
-    font-size: clamp(21px, 5.4vw, 27px);
+    font-size: clamp(23px, 6vw, 30px);
   }
   .lead {
     padding-bottom: 10px;

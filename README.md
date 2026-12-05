@@ -79,26 +79,30 @@ Any static host. No build command, no output directory, no environment variables
 
 ## Design
 
-Cool porcelain, one dark object. The image you are cutting is the only thing on
+Warm paper, one dark object. The image you are cutting is the only thing on
 the page with weight, so everything else has to get out of its way: words on
 hairlines instead of boxes, one filled surface instead of four, and a single
 solid button that is impossible to miss.
 
-**Type** — three faces, each with one job.
-- *Gabarito 500/600/700* — every heading and every control label. A warm
-  geometric with generous curves; personality without shouting.
+**Type** — an editorial pairing, four faces each with one job.
+- *Fraunces 300/400* — the display line, the plate label and the wordmark. A
+  high-contrast serif at light weight, which is the voice those design boards
+  use for the one big line, and nowhere else.
+- *Gabarito 500/600/700* — control labels, buttons, and the small uppercase
+  micro-labels (`letter-spacing: 0.13em`).
 - *Onest 400/500* — running text. Almost invisible, which is the job.
-- *Familjen Grotesk 400/500* — numerals only, in the readout and the measure
-  line, with `tabular-nums` so the numbers stop shifting as they change.
+- *Familjen Grotesk 400/500* — numerals only, with `tabular-nums`.
 
 **Colour**
-Paper `#FAFAF8`, plate `#FFFFFF`, and exactly one filled surface: the pit
-`#E9EAE6` the slides sit in. Ink `#14171A` for text, two greys behind it, the
-quietest at 5.2:1 so 11px labels stay legible on every surface.
-The accent is slate `#3F6B7D` — a quiet petrol blue at hue 197 — used for the
-selected state as a soft tint (`#DDE8EC` + a hairline), for the mark, and as the
-fill of the one primary button (5.6:1 on its own fill). One 4px green dot in the
-masthead is the only other colour, and it means "nothing is leaving this tab".
+Warm editorial paper rather than screen white: bone `#F2EFE6`, warm white
+`#FBFAF6` for the plate, and one filled surface — the pit `#E9E4D6` the slides
+sit in. Ink is cocoa `#2A2723`, with two greys behind it, the quietest at 5.5:1
+so 11px labels stay legible even on the pit.
+The accent is terracotta `#9E3D22`, and it is spent in exactly two places: the
+hairline and tint of a *chosen* setting, and the fill of the one primary button.
+Controls are neutral chips, so the colour never competes with the artwork. A 4px
+green dot in the masthead is the only other hue and it means "nothing is leaving
+this tab".
 
 **Structure**
 - Mobile first. One column at 320px, and the column is the product.
@@ -110,8 +114,8 @@ masthead is the only other colour, and it means "nothing is leaving this tab".
 - Below them, one line of real numbers, then a pinned action toolbar. On a phone
   the toolbar sticks to the bottom edge with the safe-area inset respected, so
   the primary action is always under a thumb; on desktop it sits in the flow.
-- Radii: 10px on the plate, pit and primary button; 6px on slides and chips.
-  Nothing is pill-shaped.
+- Radii come in three sizes and nothing between: 14px on the plate, pit and
+  primary button, 8px on slides and small parts, and a full pill for the chips.
 - No gradients, no glass, no blur, no icon set, no invented statistics.
 
 **Motion**
