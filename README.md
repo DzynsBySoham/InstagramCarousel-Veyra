@@ -79,54 +79,44 @@ Any static host. No build command, no output directory, no environment variables
 
 ## Design
 
-Warm paper, one dark object. The image you are cutting is the only thing on
-the page with weight, so everything else has to get out of its way: words on
-hairlines instead of boxes, one filled surface instead of four, and a single
-solid button that is impossible to miss.
+White, black, cobalt. The page is a white sheet, the type is the composition,
+and exactly one saturated colour exists — `#1B3BFF`, spent on the one button and
+nowhere else. No cream, no warm greys, no muted accents.
 
-**Type** — an editorial pairing, four faces each with one job.
-- *Fraunces 300/400* — the display line, the plate label and the wordmark. A
-  high-contrast serif at light weight, which is the voice those design boards
-  use for the one big line, and nowhere else.
-- *Gabarito 500/600/700* — control labels, buttons, and the small uppercase
-  micro-labels (`letter-spacing: 0.13em`).
-- *Onest 400/500* — running text. Almost invisible, which is the job.
-- *Familjen Grotesk 400/500* — numerals only, with `tabular-nums`.
+**Type** — a serif against a grotesque, and that is the whole design.
+- *Newsreader 300 + 300 italic* — the display line and the plate label. One word
+  (*Cut*) is set in italic inside an otherwise roman sentence; that contrast,
+  roman against italic, is the gesture the page is built on.
+- *Figtree* (variable 300–900) — everything else: micro-labels at 500 with
+  `+0.14em` tracking, buttons at 600, numbers with tabular figures.
+- Two families, six woff2 files, 148 KB. Nothing from a CDN.
 
 **Colour**
-Warm editorial paper rather than screen white: bone `#F2EFE6`, warm white
-`#FBFAF6` for the plate, and one filled surface — the pit `#E9E4D6` the slides
-sit in. Ink is cocoa `#2A2723`, with two greys behind it, the quietest at 5.5:1
-so 11px labels stay legible even on the pit.
-The accent is terracotta `#9E3D22`, and it is spent in exactly two places: the
-hairline and tint of a *chosen* setting, and the fill of the one primary button.
-Controls are neutral chips, so the colour never competes with the artwork. A 4px
-green dot in the masthead is the only other hue and it means "nothing is leaving
-this tab".
+Paper is `#FFFFFF` — not cream, not bone, not off-white. Ink is `#0A0A0A`, with
+`#3A3A3A` and `#6B6B6B` behind it (5.3:1). Hairlines `#E6E6E6`, tint `#F1F1F1`.
+The one chroma is cobalt `#1B3BFF`: white on it is **6.7:1**. A chosen setting is
+a black pill with white text (**19.8:1**), so no colour is spent on state.
 
 **Structure**
-- Mobile first. One column at 320px, and the column is the product.
-- The masthead is 13px and sits below `env(safe-area-inset-top)`, so nothing
-  collides with the status bar on a notched phone.
-- Settings are four hairline rows of 40–46px: a label, then bare words that tint
-  when chosen. 34px targets, one tab stop per group, arrow keys to move within
-  it. No segmented control, no black selected chip, no box inside a box.
-- Below them, one line of real numbers, then a pinned action toolbar. On a phone
-  the toolbar sticks to the bottom edge with the safe-area inset respected, so
-  the primary action is always under a thumb; on desktop it sits in the flow.
-- Radii come in three sizes and nothing between: 14px on the plate, pit and
-  primary button, 8px on slides and small parts, and a full pill for the chips.
-- No gradients, no glass, no blur, no icon set, no invented statistics.
+- Mobile first, one column at 320px, safe-area padding at the top.
+- The plate is a white card on white, defined by a 1px black frame. On pure white
+  a drop shadow is the lazy way to show a card; a rule is structure.
+- Settings are four hairline rows: a small uppercase label, then pills that snap
+  to black when chosen. 34px targets, one tab stop per group, arrow keys inside.
+- The readout is two facts on one line that fits 320px, plus a note line that only
+  appears when there is something honest to disclose.
+- Radii are 2px and a full pill. There is no third value.
+- The action row is a toolbar pinned to the bottom on a phone, so the button is
+  always under a thumb.
 
 **Motion**
-Short and causal. The plate's corner ticks pull outward when you point at it, a
-slide settles as you page, the measure line draws itself when the width changes,
-and the primary button carries a hairline sweep while an export is encoding.
-One View Transition morphs the plate into the reel. Everything is disabled under
-`prefers-reduced-motion`.
+The page snaps rather than floats. The plate frame's corner marks pull outward on
+hover, a slide steps up as you page, the measure line draws itself when the width
+changes, and the primary button carries a sweeping hairline while a ZIP encodes.
+All of it is disabled under `prefers-reduced-motion`.
 
 See [DESIGN.md](DESIGN.md) for the reference study, the anti-slop checklist this
-design was measured against, and the reasoning behind the choices above.
+design was measured against, and every version that was rejected on the way here.
 
 ## Files
 
@@ -136,7 +126,7 @@ assets/css/styles.css          tokens, layout, motion
 assets/js/app.js               UI controller (one state object, three renders)
 assets/js/splitter-engine.js   geometry + canvas slicing
 assets/js/zip-writer.js        minimal stored-ZIP writer (no library)
-assets/fonts/                  self-hosted Gabarito, Onest, Familjen Grotesk (7 woff2)
+assets/fonts/                  self-hosted Newsreader and Figtree (6 woff2, 148 KB)
 serve.mjs                      optional static server for local review
 ```
 

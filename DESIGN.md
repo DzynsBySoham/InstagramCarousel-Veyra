@@ -42,6 +42,8 @@ was audited against, with the failure each item produces:
 | Invented statistics ("10× faster!", "trusted by 10,000") | Numbers that were not measured. |
 | Emoji as iconography | Cheaper than drawing a mark, and it shows. |
 | Symmetric, evenly spaced everything | No rhythm; nothing is more important than anything else. |
+| **Cream, bone or warm off-white paper** | The house style of the generated landing page, and the loudest tell of all. |
+| **A muted "tasteful" accent** | Terracotta, clay, sage, dusty blue: colour chosen to be safe, which reads as colour chosen by nobody. |
 
 The inverse is not "brutalism" or "quirky" — it is **decisions**: a typeface
 chosen for a reason, one accent that means something, a layout whose asymmetry
@@ -52,26 +54,33 @@ carries information, and copy that only claims what is true.
 Not a product's design system. The brief was the work designers post on
 Pinterest — palette boards, editorial web mock-ups, brand studies — so those
 were collected and read for the shared vocabulary rather than any single brand's
-tokens. What recurs across them:
+tokens. What recurs across them, and what this build does with it:
 
 | Device | How it appears here |
 | --- | --- |
-| Warm paper ground, never `#FFF` | `#F2EFE6` page, `#FBFAF6` plate |
-| One high-contrast serif for the big line only | Fraunces 300, three places |
-| Tiny uppercase labels, widely tracked | `9.5px / 600 / 0.13em` |
-| Hairlines instead of boxes | 40–46px rows, one rule between |
-| Neutral chips for choices | selected pill fills with ink, not colour |
-| Generous negative space | `clamp()` padding, 15ch measure |
-| One muted accent, almost nowhere | terracotta: one button, one mark |
-| Soft geometry, no sharp corners | 14 / 8 / pill |
+| Paper that is actually white | `#FFFFFF` page and plate, `#F1F1F1` reel ground |
+| One saturated colour, spent once | cobalt `#1B3BFF`: the primary button |
+| Roman type interrupted by italic | *Cut* set in Newsreader italic inside a roman line |
+| Tiny uppercase labels, widely tracked | `9.5px / 600 / 0.14em` |
+| Hairlines instead of boxes | 44px rows, one rule between |
+| Dark chips for choices, not coloured ones | selected setting fills solid ink |
+| Real edges, drawn | plate frame, corner registration marks, measure line |
+| Tight corners | 2px, deliberately not 8/12/16 |
+
+**A card on white does not need a shadow.** The plate is white on white and is
+held by a 1px black frame with four corner marks — the same language as a print
+registration sheet. On a warm ground a shadow is forgivable; on pure white it is
+the first thing that makes a page look like a template.
 
 ## 4. The rules this build follows
 
-1. **No forbidden typeface.** Three faces, each with a stated job (§5).
-2. **No gradient, no blur, no glass.** Flat surfaces, one shadow per elevation.
-3. **One radius family.** 10px for large objects, 6px for small ones. No pills.
-4. **One heavy object.** Exactly one solid filled button on the page.
-5. **No accent outside its meaning.** Clay means *chosen* or *act*; nothing else.
+1. **No forbidden typeface.** Two faces, each with a stated job (§6).
+2. **No gradient, no blur, no glass, no shadow.** A flat page held together by
+   rules and space.
+3. **Two radii only.** 2px for everything, pill for the setting chips. No third.
+4. **One saturated colour.** Cobalt appears on the primary button, the plate
+   mark and the active slide tab. Nothing else on the page is chromatic.
+5. **Cream is banned.** White or ink; no warm off-white anywhere.
 6. **Nothing invented.** Every number on screen is computed from the file you
    dropped: output pixels, per-slide megapixels, estimated bytes.
 7. **Honest failure states.** A resolution the image cannot fill is struck
@@ -83,55 +92,52 @@ tokens. What recurs across them:
 
 ## 5. Why this palette
 
-The reference point is not a product's design system. It is the kind of work
-designers post and collect on Pinterest: palette boards, editorial web mock-ups,
-brand studies. Read a few dozen of them and the shared vocabulary is obvious.
+White, black, one cobalt. That is the whole colour decision.
 
-- **Warm paper, never screen white.** Bone and cream, not `#FFF`. The boards are
-  photographed on paper, and a warm ground makes photographs sit in the page
-  instead of on top of it.
-- **Near-black text with a warm bias**, not pure black. `#2A2723`, so the ink and
-  the paper belong to the same family.
-- **One muted accent, used almost nowhere.** Terracotta at hue 13, deep enough to
-  carry white text (6.4:1) and quiet enough to sit on cream without shouting.
-- **Tiny uppercase, widely tracked labels.** `9.5px / 600 / 0.13em`. This single
-  device does more to make a layout read as *designed* than any other, and it
-  costs nothing.
-- **Generous air, few rules.** The gap does the separating work; hairline borders
-  appear only where two things would otherwise merge.
+- **`#FFFFFF`, not cream.** Off-white is the tell. Pure white also means a
+  photograph dropped onto the plate is the only warm thing on the page, which is
+  exactly where attention should go.
+- **Ink, not warm black.** `#0A0A0A` for text (19.8:1), `#3A3A3A` behind it
+  (11.4:1), `#6B6B6B` for labels (5.33:1). Neutral, so it never tints the work.
+- **Cobalt `#1B3BFF`.** Hue 232 — saturated and unmistakably *chosen*, the kind
+  of blue a printer would mix, not the dusty slate that reads as safe. White on
+  it measures **6.74:1**, so the button passes AA for normal text and not just
+  for large. `#1230E0` is the pressed state.
+- **The selected state spends no colour.** A chosen setting is solid ink with
+  white text — **19.8:1**. If selection were cobalt, the page would have two
+  competing blue blobs and the button would stop being the only thing to press.
+- **Two non-decorative colours.** `#157F3C` is the "local only" dot, `#8A4A00`
+  is the upscale warning. Both mean something; neither is used as styling.
 
-Concretely: paper `#F2EFE6`, plate `#FBFAF6`, pit `#E9E4D6`, ink `#2A2723`,
-neutral `#655F56`, terracotta `#9E3D22`. Every pair measured: the quietest grey
-clears 4.5:1 on all three surfaces, white on terracotta is 6.4:1.
-
-**Two earlier attempts, both rejected by the person using it.** The first was a
-warm clay `#B4412A` on cream — too close to the paper, muddy at label sizes. The
-second was a cool slate `#3F6B7D` on porcelain — clean, but cold, and it read as
-a product UI rather than a designed page. Warm paper with one deep terracotta is
-the version that carries both.
-
-The selected state is a **neutral chip**, not a colour tint, so the accent is
-spent entirely on the one action. A coloured control row competes with the
-artwork, which is the only thing on the page worth looking at.
+| token | hex | contrast |
+| --- | --- | --- |
+| paper | `#FFFFFF` | — |
+| ink | `#0A0A0A` | 19.8 on paper |
+| ink-2 | `#3A3A3A` | 11.4 |
+| ink-3 | `#6B6B6B` | 5.33 |
+| line / line-2 | `#E6E6E6` / `#D0D0D0` | hairlines only |
+| tint / tint-2 | `#F1F1F1` / `#E8E8E8` | reel ground, chips |
+| blue / blue-deep | `#1B3BFF` / `#1230E0` | 6.74 white-on |
+| amber / green | `#8A4A00` / `#157F3C` | warning / local |
 
 ## 6. Why these typefaces
 
-- **Fraunces 300** — the display line, the plate label, the wordmark. A
-  high-contrast serif with a slightly wonky warmth; at 300 weight and 29–46px it
-  is a magazine masthead. It is used in three places and nowhere else, so it
-  reads as a voice rather than a default.
-- **Gabarito 500/600/700** — control labels, buttons, micro-labels. A warm
-  geometric that holds up at 9.5px with wide tracking, which is where most
-  geometrics fall apart.
-- **Onest 400/500** — running text. Low contrast, generous x-height, comfortable
-  at 13–15px on a phone. Its job is to disappear.
-- **Familjen Grotesk 400/500** — numerals only, with `tabular-nums` so the
-  readout does not jitter as it updates. This is the one place where a technical
-  face is right: the numbers are measurements.
+Two families, and the contrast between them is the composition.
 
-Four faces sounds like a lot; the load is 160 KB of woff2, self-hosted and
-subset, and each face appears in a small, fixed set of roles. Nothing is fetched
-from a font CDN, which the Content-Security-Policy would block anyway.
+- **Newsreader 300, plus 300 italic** — the display line and the plate label.
+  A low-contrast, high-contrast-in-rhythm editorial serif: at 300 weight and
+  `clamp()` 30–54px it is a magazine masthead, not a landing-page headline.
+  The h1 reads **One image. _Cut_ into slides.** — *Cut* is italic. That is the
+  entire typographic gesture: a roman sentence with one word leaned forward in
+  it. No gradient, no colour, no second font needed to make the point.
+- **Figtree, variable 300–900** — every control, every micro-label, every
+  number. A neutral grotesque with a closed aperture and short descenders,
+  chosen because it holds at 9.5px with `0.14em` tracking, which is where most
+  geometrics fall apart. Numerals are `tabular-nums` so the readout does not
+  jitter as it updates.
+
+Six woff2 files, 148 KB, self-hosted and subset. Nothing from a font CDN, which
+the Content-Security-Policy would block anyway.
 
 ## 7. Why the page is shaped this way
 
@@ -143,37 +149,56 @@ The rebuild starts from the constraint rather than the composition:
 
 - **It has to work at 320px wide with a notch.** The masthead is 13px, sits
   below `env(safe-area-inset-top)`, and the tallest thing on screen is the
-  artwork once there is one.
-- **Settings are words on hairlines.** Four rows of 40–46px: a small uppercase
-  label, then the options as neutral pills that fill in when chosen. Targets are 34px and each
-  group is one tab stop, with arrow keys and Home/End moving inside it — seven
-  counts should not cost seven presses of Tab. At 900px the four rows become a
-  two-column grid, which is a layout change rather than a re-skin.
-- **The readout is two facts and one optional sentence.** `1080 × 1440 px ·
-  ~2.4 MB PNG` fits on one line at 320px (measured with the real font metrics,
-  not estimated). The note line only exists when there is something honest to
-  disclose — an upscale or the 8192px cap.
+  artwork once there is one. Widest line on the page at 320px is the two-fact
+  kicker at 240.8px inside a 284px column — measured with real font metrics,
+  not estimated.
+- **The masthead is three tallies and two words.** Two black bars, one cobalt,
+  then *Carousel* and *LOCAL ONLY* with a green dot. It is a register mark, and
+  it is the only logo the page needs.
+- **Settings are words on hairlines.** Four rows of 44px: a small uppercase
+  label, then the options as chips that snap to solid ink when chosen. Targets
+  are 34px and each group is one tab stop, with arrow keys and Home/End moving
+  inside it — seven counts should not cost seven presses of Tab. At 900px the
+  four rows become a two-column grid, which is a layout change, not a re-skin.
+- **The readout is two facts and one optional sentence.** `1080 × 1350 px ·
+  ~2.3 MB PNG` fits on one line at 320px. The note line only exists when there
+  is something honest to disclose — an upscale, or the 8192px cap.
 - **The action row is a toolbar, not a footer.** It sits outside `#work` and
   sticks to the bottom edge below 900px, with `env(safe-area-inset-bottom)`
-  padding, so the primary action is always under a thumb — even on a 568px-tall
-  viewport where the column cannot fit in one screen. A sticky element that is
-  the last child of a section is clamped by that section, which is why it had to
-  move out of `#work` to behave.
+  padding, so the primary action is always under a thumb. The button is
+  full-width there and 187px wide on desktop — one solid object on the page.
 - **Short viewports get their own rules.** Below 620px tall the subtitle retires,
   the rows tighten, and the artwork shrinks, because a phone in landscape is
   still a phone.
 
 ## 8. What was rejected, and why
 
-- **A giant display word.** Collides with the status bar, reads as shouting, and
-  makes the page about the typeface instead of the image.
-- **Boxed segmented controls with a solid-black selection.** Turns the settings
-  into the loudest element on the page.
+Four palettes were built and thrown away before this one. Recording them is the
+point: each failed for a different reason, and the last two failed for the same
+one.
+
+| Version | Palette | Why it went |
+| --- | --- | --- |
+| Drafting table | vermilion on paper, Bricolage display word | A giant word collided with the status bar and made the page about the typeface |
+| Soft paper | `#B4412A` clay on cream | Accent too close to the ground; muddy at label sizes |
+| Porcelain | `#3F6B7D` slate on `#FAFAF8` | Clean but cold — read as a product UI, not a designed page |
+| Bone | `#9E3D22` terracotta on `#F2EFE6` | **Off-white ground plus a muted accent — the exact signature being avoided** |
+
+- **Warm grounds of any kind.** Cream, bone, porcelain, warm white: all four
+  rejected versions had one. The correction is not "a better warm" — it is
+  white, and then real colour.
+- **Muted, tasteful accents.** Terracotta and slate are chosen to be inoffensive,
+  and inoffensive colour is colour with no author.
+- **Pills as the default shape.** The reference does this and it is the reason
+  its controls look like a settings panel. Only the setting chips are pill; the
+  plate, the button and the frame are 2px.
+- **A circular icon button.** A 40px disc above the drop target was the last
+  circular shape on the page and it read as decoration. The mark is now a 40px
+  square on 2px corners.
+- **Boxed segmented controls with a solid-black selection.** *Kept* — this was
+  rejected once on a warm ground, where it was the loudest thing on the page. On
+  white it is a quiet, high-contrast affordance and it is what ships.
 - **A specification table.** It restated numbers the readout already gives.
-- **A warm clay accent on warm paper.** Pleasant on its own, but it put a colour
-  cast on every photo and looked muddy at label sizes.
-- **Cool porcelain and slate.** Clean, and the wrong temperature: it reads as a
-  product UI, not a designed page. Warm paper with one deep terracotta instead.
 - **Tabs for "Seam check" and "Slides".** One view is enough; the reel is the
   check.
 - **A sidebar repeating the controls.** Two places to change one setting is a
@@ -184,7 +209,7 @@ The rebuild starts from the constraint rather than the composition:
 ## 9. How it was verified
 
 No headless browser was available in the build sandbox (the shipped Chromium
-could not load a modern NSS), so verification was done three ways:
+could not load a modern NSS), so verification was done four ways:
 
 1. **jsdom**, against the real markup and the real scripts, with `fetch`,
    `XMLHttpRequest`, `sendBeacon`, `WebSocket`, `localStorage` and
@@ -193,9 +218,13 @@ could not load a modern NSS), so verification was done three ways:
    measures the seam: adjacent slides agree to 0.00e+0 px at every tier.
 3. **Real font metrics** via `opentype.js` on the shipped woff2 files, to check
    that every line of text fits its column at 320px rather than assuming it.
-   This is how the seven-count row was sized to give 32px targets at 320px, and
-   how the serif display line was checked to break at the right place rather
-   than wrap somewhere awkward.
+   `opentype.js` cannot read woff2 directly, so each file is decompressed with
+   `wawoff2` first; Figtree is variable, so advances are summed per glyph rather
+   than taken from `getAdvanceWidth`. This is how the seven-count row gives
+   31.7px targets at 320px (39.3px at 390px).
+4. **A token audit** that fails the build on: any cream or warm off-white
+   ground, a white ground other than `#FFFFFF`, a chroma outside the declared
+   set, a cobalt that is not hue 232, and any accent pair below 4.5:1.
 
 The privacy claim is tested the same way, not asserted in prose: zero attempted
 network calls during load, re-crop, ratio change and export; every object URL a
