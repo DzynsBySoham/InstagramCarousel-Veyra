@@ -1,181 +1,111 @@
 @font-face {
-  font-family: 'Fraunces';
+  font-family: 'Newsreader';
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url('../fonts/fraunces-latin-300-normal.woff2') format('woff2');
+  src: url('../fonts/newsreader-latin-300-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('../fonts/fraunces-latin-400-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Gabarito';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('../fonts/gabarito-latin-500-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
+  font-family: 'Newsreader';
+  font-style: italic;
   font-weight: 300;
   font-display: swap;
-  src: url('../fonts/fraunces-latin-300-normal.woff2') format('woff2');
+  src: url('../fonts/newsreader-latin-300-italic.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Fraunces';
+  font-family: 'Newsreader';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  src: url('../fonts/newsreader-latin-400-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Gabarito';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('../fonts/gabarito-latin-600-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url('../fonts/fraunces-latin-300-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
+  font-family: 'Newsreader';
+  font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  src: url('../fonts/newsreader-latin-400-italic.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Gabarito';
+  font-family: 'Figtree';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 300 900;
   font-display: swap;
-  src: url('../fonts/gabarito-latin-700-normal.woff2') format('woff2');
+  src: url('../fonts/figtree-latin-wght-normal.woff2') format('woff2-variations');
 }
 @font-face {
-  font-family: 'Onest';
-  font-style: normal;
-  font-weight: 400;
+  font-family: 'Figtree';
+  font-style: italic;
+  font-weight: 300 900;
   font-display: swap;
-  src: url('../fonts/onest-latin-400-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Onest';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('../fonts/onest-latin-500-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Familjen Grotesk';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('../fonts/familjen-grotesk-latin-400-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Familjen Grotesk';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('../fonts/familjen-grotesk-latin-500-normal.woff2') format('woff2');
+  src: url('../fonts/figtree-latin-wght-italic.woff2') format('woff2-variations');
 }
 
 /*
   Carousel splitter.
 
   ── the idea ──────────────────────────────────────────────────────────
-  Warm editorial paper, one dark object (the artwork), and a single terracotta
-  accent spent only on the one action. Everything else is a hairline, a word, or
-  a neutral chip. No cool greys, no filled black bars, no ruled tables.
+  Pure white, true black, and one vivid cobalt. No cream, no warm grey, no
+  muted "tasteful" accent — the paper is #FFFFFF and the only colour on the
+  page is #1B3BFF, which exists to mean "press this".
 
   ── type ─────────────────────────────────────────────────────────────
-    Fraunces 300/400 — the display line, the plate label, the wordmark. A
-      high-contrast serif at light weight: a magazine masthead, used 3 times.
-    Gabarito 500/600/700 — control labels, buttons, and the tiny uppercase
-      micro-labels that give the layout its editorial register.
-    Onest 400/500 — running text. Almost invisible, which is the job.
-    Familjen Grotesk — the small numerals in the readout, because it sets
-      digits beautifully at tiny sizes.
+    Newsreader 300 + 300 italic — the one display line, and the plate label.
+      A serif set huge at light weight, with a single italic word hung out of
+      the sentence. That contrast, roman against italic, is the composition.
+    Figtree (variable 300–900) — everything else. Micro-labels at 500 with
+      +0.14em tracking, buttons at 600, readouts at 400.
+    Numbers use the same face with tabular figures; no third family.
 
   ── colour ───────────────────────────────────────────────────────────
-    paper #F2EFE6 · card #FBFAF6 · pit #E9E4D6 (the only filled surface)
-    ink #2A2723 · ink-2 #55504A · ink-3 #655F56 (5.5:1 on paper, 5.0:1 on the
-    pit, 4.7:1 on a chip — legible everywhere it lands)
-    clay #9E3D22 — deep terracotta, hue 13. White on it is 6.4:1. Used twice:
-    the primary button, and the three-tally mark. Nothing else.
-    A chosen setting is a neutral ink chip on cream, so the accent stays free
-    to mean "this is the action".
+    paper #FFFFFF · ink #0A0A0A · ink-2 #3A3A3A · ink-3 #6B6B6B
+    hairline #E6E6E6 · hairline-strong #D0D0D0 · tint #F1F1F1
+    cobalt #1B3BFF — the only chroma in the file. White on it is 6.7:1.
+    The plate is the only large surface: a white card on white, defined by a
+    1px black frame, because on pure white a shadow is the lazy way out.
 
   ── motion ───────────────────────────────────────────────────────────
-    Small, quick, and causal: the artwork eases in, the active slide lifts,
-    the measure line draws itself when the width changes, the drop plate
-    breathes on hover. Nothing loops except the export sweep.
+    One idea: the page does not float, it snaps. The plate frame thickens on
+    hover, a slide steps as you page, the measure line draws itself, the
+    primary button's arrow moves down while an export runs. No loops, no
+    bouncing, all of it off under prefers-reduced-motion.
 
   ── mobile first ─────────────────────────────────────────────────────
-    Written for a 390px phone: safe-area padding at the top, one column,
-    the artwork sized by viewport height so the buttons never fall below the
-    fold. The two-column desktop layout is an enhancement at 900px.
+    Written for a 390px phone: real safe-area padding at the top, one column,
+    the artwork sized by viewport height, and the action row pinned as a
+    toolbar so the button is always under a thumb.
 */
 
 /* ── tokens ──────────────────────────────────────────────────────── */
 
 :root {
-  /* Warm editorial paper, lifted from the palette boards designers post:
-     bone #F2EFE6, warm white #FBFAF6, and a cocoa ink #2A2723 that belongs to
-     the same family as the paper. The accent is a muted camel #A8460A...
-     — no. Camel reads decorative here; the cut is a line, so the accent is the
-     darker sibling of the paper itself, and one deep terracotta is kept for the
-     single action only. */
-  --paper: #f2efe6;
-  --card: #fbfaf6;
-  --pit: #e9e4d6;
-  --line: #e2ddcc;
-  --line-2: #cbc4ae;
+  --paper: #ffffff;
+  --ink: #0a0a0a;
+  --ink-2: #3a3a3a;
+  --ink-3: #6b6b6b; /* 5.3:1 on white */
+  --line: #e6e6e6;
+  --line-2: #d0d0d0;
+  --tint: #f1f1f1;
+  --tint-2: #e8e8e8;
 
-  --ink: #2a2723;
-  --ink-2: #55504a;
-  --ink-3: #655f56; /* 5.5:1 on paper, 5.0:1 on the pit, 4.7:1 on a chip */
+  --blue: #1b3bff; /* the only chroma: 6.7:1 with white */
+  --blue-deep: #1230e0;
+  --blue-wash: #edf0ff;
 
-  /* the action: deep terracotta, not a bright brand red */
-  --clay: #9e3d22;
-  --clay-deep: #83301b;
-  --clay-wash: #f3e2d9;
+  --amber: #8a4a00; /* the one honest warning: an upscale */
+  --green: #157f3c; /* local, nothing moving */
 
-  /* controls stay neutral so the one button keeps the colour */
-  --chip: #e4dfd0;
-  --chip-hover: #dbd5c3;
+  --r: 2px; /* a drawn rectangle, not a rounded card */
+  --r-sm: 2px;
 
-  --amber: #8a4a12; /* the one honest warning: an upscale */
-  --green: #4a6b45; /* local, nothing moving */
-  --focus: #7a5c3e;
-
-  --on-clay: #fdf9f4;
-
-  /* soft, editorial geometry: 14px on cards, slimmer on small parts */
-  --r: 14px;
-  --r-sm: 8px;
-  --r-pill: 9999px;
-
-  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-  --display: 'Gabarito', 'Trebuchet MS', sans-serif;
-  --text: 'Onest', -apple-system, 'Segoe UI', Arial, sans-serif;
-  --num: 'Familjen Grotesk', ui-monospace, 'SF Mono', Menlo, monospace;
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Figtree', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
 
   --ease: cubic-bezier(0.22, 0.7, 0.3, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast: 140ms;
-  --t-base: 220ms;
-  --t-slow: 420ms;
+  --t-fast: 130ms;
+  --t-base: 200ms;
+  --t-slow: 380ms;
 
   --pad: clamp(18px, 5vw, 26px);
   --safe-top: env(safe-area-inset-top, 0px);
@@ -201,20 +131,19 @@ body {
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--text);
+  font-family: var(--sans);
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-feature-settings: 'kern' 1;
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 600;
+  font-family: var(--serif);
+  font-weight: 300;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -242,20 +171,19 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--blue);
   outline-offset: 3px;
-  border-radius: var(--r-sm);
 }
 
 ::selection {
-  background: #dbe1fb;
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
-/* presses get a soft settle, never a colour flash */
+/* presses settle, they do not flash */
 button:active:not([disabled]),
 [role='button']:active {
-  transform: scale(0.985);
+  transform: scale(0.99);
 }
 
 .visually-hidden {
@@ -271,26 +199,28 @@ button:active:not([disabled]),
   border: 0;
 }
 
+/* every number on the page is set with tabular figures */
 .num {
-  font-family: var(--num);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0;
 }
 
 kbd {
-  font-family: var(--num);
-  font-size: 0.84em;
-  background: var(--card);
-  border: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 0.82em;
+  font-weight: 500;
+  background: var(--tint);
   border-radius: var(--r-sm);
-  padding: 1px 4px;
+  padding: 1px 5px;
   color: var(--ink-2);
 }
 
 code {
-  font-family: var(--num);
-  font-size: 0.92em;
-  background: var(--pit);
+  font-family: var(--sans);
+  font-size: 0.9em;
+  font-weight: 500;
+  background: var(--tint);
   border-radius: var(--r-sm);
   padding: 1px 5px;
   color: var(--ink-2);
@@ -300,7 +230,7 @@ code {
   position: absolute;
   left: -9999px;
   background: var(--ink);
-  color: var(--paper);
+  color: #fff;
   padding: 10px 16px;
   z-index: 60;
 }
@@ -319,7 +249,7 @@ code {
   flex-direction: column;
   max-width: calc(var(--rule-w) + var(--pad) * 2);
   margin: 0 auto;
-  padding: calc(var(--safe-top) + 14px) var(--pad) 0;
+  padding: calc(var(--safe-top) + 16px) var(--pad) 0;
 }
 
 /* ── masthead ────────────────────────────────────────────────────── */
@@ -327,34 +257,33 @@ code {
 .head {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding-bottom: 2px;
-  color: var(--ink-3);
+  gap: 10px;
+  padding-bottom: 14px;
 }
 
-/* three tallies: the product, drawn at 12px */
+/* three tallies: the product drawn at 12px */
 .head__mark {
   display: flex;
-  gap: 2px;
+  gap: 2.5px;
   flex: none;
 }
 
 .head__mark span {
-  width: 2px;
-  height: 11px;
+  width: 2.5px;
+  height: 12px;
   background: var(--ink);
   border-radius: 1px;
 }
 
 .head__mark span:nth-child(2) {
-  background: var(--clay);
+  background: var(--blue);
 }
 
 .head__name {
-  font-family: var(--serif);
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: -0.005em;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
 
@@ -363,19 +292,17 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--display);
   font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
 .head__dot {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  /* the only green on the page: a 4px "local, nothing moving" tell */
   background: var(--green);
   flex: none;
 }
@@ -387,37 +314,54 @@ code {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding-top: clamp(14px, 3.5vw, 26px);
+  padding-top: clamp(16px, 4vw, 30px);
 }
 
+/* ── the one display line ────────────────────────────────────────── */
+
 .lead {
-  padding-bottom: clamp(14px, 3vw, 22px);
+  padding-bottom: clamp(16px, 3.4vw, 26px);
 }
 
 .lead__title {
-  font-family: var(--serif);
-  /* Fraunces at 300 is a magazine masthead: high contrast, soft terminals */
-  font-size: clamp(29px, 8.6vw, 44px);
+  /* hung: the italic word overshoots the text block by a hair */
+  font-size: clamp(34px, 10.4vw, 58px);
   font-weight: 300;
-  line-height: 1.08;
-  letter-spacing: -0.018em;
-  max-width: 15ch;
-  text-wrap: balance;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  max-width: 14ch;
+}
+
+.lead__title em {
+  font-style: italic;
+  /* the gesture: a serif italic against roman, no colour needed */
+  letter-spacing: -0.012em;
 }
 
 .lead__sub {
-  margin-top: 9px;
-  font-family: var(--display);
-  font-size: 10.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 10px;
   font-weight: 600;
-  line-height: 1.4;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
-  max-width: 30ch;
 }
 
-/* ── empty ───────────────────────────────────────────────────────── */
+/* a 1px rule between the two facts, not a dot */
+.lead__sub span + span::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-right: 8px;
+  vertical-align: 2.5px;
+  background: var(--line-2);
+}
+
+/* ── empty state ─────────────────────────────────────────────────── */
 
 .empty {
   flex: 1;
@@ -428,50 +372,50 @@ code {
   padding-bottom: 8px;
 }
 
+/* the plate: a white card on white, held by a black frame. On pure white a
+   shadow would be decoration; a 1px rule is structure. */
 .plate {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 4px;
-  padding: clamp(34px, 11vw, 56px) 20px;
+  gap: 6px;
+  padding: clamp(40px, 12vw, 66px) 22px;
+  border: 1px solid var(--ink);
   border-radius: var(--r);
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--paper);
   cursor: pointer;
-  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  transition: background var(--t-fast) var(--ease);
 }
 
 .plate:hover {
-  border-color: var(--line-2);
+  background: var(--tint);
 }
 
-.plate[data-active='true'] {
-  border-color: var(--clay);
-  background: var(--clay-wash);
+.plate:active {
+  background: var(--tint-2);
 }
 
-/* four corner ticks, set just inside the plate — a crop mark, not a border */
+/* corner registration marks: square, black, no radius */
 .plate__marks::before,
 .plate__marks::after {
   content: '';
   position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid var(--ink-3);
-  opacity: 0.6;
-  transition: transform var(--t-base) var(--ease-out), opacity var(--t-fast) var(--ease);
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink);
+  transition: transform var(--t-base) var(--ease-out);
 }
 
 .plate__marks::before {
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
   border-right: 0;
   border-bottom: 0;
 }
 
 .plate__marks::after {
-  bottom: 10px;
-  right: 10px;
+  bottom: 8px;
+  right: 8px;
   border-left: 0;
   border-top: 0;
 }
@@ -487,63 +431,55 @@ code {
 .plate__icon {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 8px;
-  border-radius: 50%;
-  background: var(--pit);
-  color: var(--ink-2);
-  transition: background var(--t-base) var(--ease), color var(--t-base) var(--ease),
-    transform var(--t-base) var(--ease-out);
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: var(--r);
+  background: var(--blue);
+  color: #fff;
+  transition: transform var(--t-base) var(--ease-out);
 }
 
 .plate:hover .plate__icon {
-  background: var(--clay-wash);
-  color: var(--clay-deep);
-  transform: translateY(-1px);
-}
-
-.plate[data-active='true'] .plate__icon {
-  background: var(--card);
-  color: var(--clay-deep);
+  transform: translateY(-2px);
 }
 
 .plate__label {
   font-family: var(--serif);
-  font-size: clamp(21px, 5.6vw, 25px);
+  font-size: clamp(25px, 7vw, 34px);
   font-weight: 300;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+  text-align: center;
 }
 
 .plate__hint {
-  font-size: 13px;
-  color: var(--ink-2);
-}
-
-.plate__keys {
-  white-space: nowrap;
+  font-size: 13.5px;
+  color: var(--ink-3);
 }
 
 .plate__hint u {
-  text-decoration-color: var(--line-2);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.24em;
-  transition: color var(--t-fast) var(--ease), text-decoration-color var(--t-fast) var(--ease);
+  color: var(--ink);
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.26em;
 }
 
 .plate:hover .plate__hint u {
-  color: var(--clay-deep);
-  text-decoration-color: var(--clay-deep);
+  color: var(--blue);
 }
 
 .plate__formats {
   margin-top: 10px;
-  font-family: var(--display);
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
+}
+
+.plate__keys {
+  white-space: nowrap;
 }
 
 /* ── work ────────────────────────────────────────────────────────── */
@@ -553,29 +489,37 @@ code {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  gap: clamp(12px, 2.6vw, 18px);
+  gap: clamp(14px, 3vw, 20px);
 }
 
-/* artwork: a soft pit so the image reads as the only object on the page */
+.empty,
+.work {
+  animation: ease-in var(--t-slow) var(--ease-out) both;
+}
+
+/* ── artwork ─────────────────────────────────────────────────────── */
+
 .art {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   min-height: 0;
 }
 
+/* the reel sits on a plain tint, not on a "well" with a border */
 .reel-wrap {
-  background: var(--pit);
+  background: var(--tint);
   border-radius: var(--r);
-  padding: clamp(9px, 2.4vw, 14px) 0;
+  padding: clamp(10px, 2.4vw, 14px) 0;
+  view-transition-name: artwork;
 }
 
 .reel {
-  --slide-h: clamp(132px, 27vh, 320px);
+  --slide-h: clamp(140px, 28vh, 330px);
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 0 clamp(9px, 2.4vw, 14px);
+  gap: 8px;
+  padding: 0 clamp(10px, 2.4vw, 14px);
   list-style: none;
   overflow-x: auto;
   overflow-y: hidden;
@@ -603,10 +547,10 @@ code {
   padding: 0;
   border: 0;
   border-radius: var(--r-sm);
-  background: var(--line);
+  background: var(--tint-2);
   overflow: hidden;
   line-height: 0;
-  opacity: 0.62;
+  opacity: 0.55;
   transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease-out);
 }
 
@@ -617,30 +561,30 @@ code {
 
 .slide[data-active='true'] {
   opacity: 1;
-  transform: scale(1.02);
+  transform: translateY(-3px);
 }
 
 .slide:hover {
-  opacity: 0.85;
+  opacity: 0.8;
 }
 
 .slide[data-active='true']:hover {
   opacity: 1;
 }
 
-/* the slide number as a small white chip, because it sits on the photo */
+/* the slide number: a small blue tab in the corner, not a floating chip */
 .slide__no {
   position: absolute;
-  top: 5px;
-  left: 5px;
-  min-width: 17px;
+  bottom: 0;
+  left: 0;
+  min-width: 18px;
   height: 17px;
   padding: 0 5px;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--ink);
-  font-family: var(--num);
+  border-radius: 0 var(--r-sm) 0 0;
+  background: var(--ink);
+  color: #fff;
   font-size: 9.5px;
+  font-weight: 600;
   line-height: 17px;
   text-align: center;
   opacity: 0;
@@ -649,16 +593,15 @@ code {
 
 .slide[data-active='true'] .slide__no {
   opacity: 1;
-  background: var(--ink);
-  color: var(--card);
+  background: var(--blue);
 }
 
-/* measure line: hairline rule, label in the middle, like a dimension on a plan */
+/* measure line: hairline rule with square end ticks, label in the middle */
 .measure {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 4px;
+  padding: 0 2px;
   color: var(--line-2);
 }
 
@@ -688,41 +631,38 @@ code {
 }
 
 .measure__value {
-  font-size: 11.5px;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--ink-2);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
-/* ── settings: words and ticks, no boxes ─────────────────────────── */
+/* ── settings: hairline rows, pills that snap ────────────────────── */
 
 .sets {
   display: flex;
   flex-direction: column;
-  gap: 2px;
 }
 
 .set {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  padding: 2px 0;
-  border-bottom: 1px solid var(--line);
+  min-height: 46px;
+  border-top: 1px solid var(--line);
 }
 
 .set:last-child {
-  border-bottom: 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .set__key {
   flex: none;
-  /* narrow on small phones so seven counts still get a 30px tap target */
-  width: 62px;
-  font-family: var(--display);
+  width: 64px;
   font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
@@ -731,7 +671,7 @@ code {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
@@ -748,18 +688,34 @@ code {
   height: 34px;
   padding: 0 10px;
   border: 0;
-  border-radius: var(--r-pill);
+  border-radius: var(--r);
   background: transparent;
-  font-family: var(--display);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-2);
   transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 
+.set__row button:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+/* chosen: black pill, white text — 19.8:1, and no colour spent on it */
+.set__row button[aria-checked='true'] {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.set__row button[aria-checked='true']:hover {
+  background: #000;
+  color: #fff;
+}
+
 .set__row button[disabled] {
   cursor: default;
-  opacity: 0.55;
+  opacity: 0.4;
 }
 
 .set__row button[disabled]:hover {
@@ -767,19 +723,9 @@ code {
   color: var(--ink-2);
 }
 
-.set__row button[aria-checked='true'][disabled] {
-  opacity: 0.7;
-}
-
-.set__row button:hover {
-  background: rgba(19, 19, 17, 0.05);
-  color: var(--ink);
-}
-
-/* seven counts must fit a 320px phone without scrolling: share the width,
-   keep a 30px tap target */
+/* seven counts must fit 320px without scrolling */
 .set__row--fill {
-  gap: 2px;
+  gap: 1px;
   overflow-x: visible;
 }
 
@@ -789,41 +735,24 @@ code {
   padding: 0;
 }
 
-/* selected: Pinterest's neutral chip. Red is spent on the one action, so a
-   choice is a light fill and dark text — legible, quiet, and it keeps the
-   primary button the only saturated thing on the page.
-   White on #33332E is 12.7:1; #33332E on #E5E5E0 is 10:1. */
-.set__row button[aria-checked='true'] {
-  background: var(--ink-2);
-  color: var(--card);
-  font-weight: 600;
-}
-
-.set__row button[aria-checked='true']:hover {
-  background: var(--ink);
-  color: var(--card);
-}
-
-/* a resolution the image cannot fill: struck through, still tappable */
+/* a tier the image cannot fill: struck through, still tappable */
 .set__row button[data-beyond='true'] {
   color: var(--ink-3);
-}
-
-.set__row button[aria-checked='true'][data-beyond='true'] {
-  color: var(--card);
 }
 
 .set__row button[data-beyond='true']::after {
   content: '';
   position: absolute;
-  left: 5px;
-  right: 5px;
+  left: 6px;
+  right: 6px;
   top: 50%;
   height: 1px;
   background: currentColor;
-  opacity: 0.5;
 }
 
+.set__row button[aria-checked='true'][data-beyond='true'] {
+  color: #fff;
+}
 
 /* ── readout ─────────────────────────────────────────────────────── */
 
@@ -837,17 +766,16 @@ code {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
-  font-family: var(--num);
+  gap: 7px;
   font-size: 12px;
   color: var(--ink-2);
-  letter-spacing: 0.005em;
   line-height: 1.5;
   white-space: nowrap;
 }
 
 .readout__main #out-dims {
-  color: var(--ink-2);
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .readout__sep {
@@ -873,15 +801,12 @@ code {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  /* sits at the foot of the sheet whether the column is short or long, which is
-     what makes it a toolbar rather than a footer */
   margin-top: auto;
   padding-top: 4px;
 }
 
-/* on a phone the action row is a toolbar: it holds the bottom of the screen
-   while the settings scroll under it, so the primary action never needs a hunt */
 @media (max-width: 899px) {
+  /* on a phone the action row is a toolbar holding the bottom edge */
   .act {
     position: sticky;
     bottom: 0;
@@ -890,11 +815,7 @@ code {
     padding: 10px 0 calc(10px + var(--safe-bottom));
     background: var(--paper);
     border-top: 1px solid var(--line);
-    /* its own hairline instead of a shadow: the sheet has no depth language */
-    box-shadow: 0 -1px 0 var(--line);
   }
-  /* the footer is only the privacy line on a phone, and it belongs above the
-     pinned toolbar, not underneath it */
   .foot {
     padding-bottom: 6px;
     border-top: 0;
@@ -902,7 +823,7 @@ code {
   }
 }
 
-/* the only solid, heavy object on the page */
+/* the one saturated object on the page */
 .act__primary {
   position: relative;
   overflow: hidden;
@@ -910,24 +831,21 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  height: 50px;
-  padding: 0 20px;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px;
   border: 0;
   border-radius: var(--r);
-  background: var(--clay);
-  color: var(--on-clay);
-  font-family: var(--display);
+  background: var(--blue);
+  color: #fff;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  /* no elevation: Pinterest keeps content surfaces flat and lets colour carry
-     the emphasis. One red object, nothing floating. */
-  transition: background var(--t-fast) var(--ease), transform 100ms var(--ease);
+  letter-spacing: 0.005em;
+  transition: background var(--t-fast) var(--ease), transform 90ms var(--ease);
 }
 
 .act__primary:hover {
-  background: var(--clay-deep);
+  background: var(--blue-deep);
 }
 
 .act__primary:active {
@@ -935,7 +853,7 @@ code {
 }
 
 .act__primary[disabled] {
-  opacity: 0.62;
+  opacity: 0.6;
   cursor: progress;
 }
 
@@ -947,63 +865,55 @@ code {
   transform: translateY(1.5px);
 }
 
-/* export progress: a soft sweep inside the button */
+/* a sweeping hairline while the zip encodes, not a spinner */
 .act__primary[data-busy='true']::after {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.7);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.85);
   animation: sweep 820ms ease-in-out infinite;
-}
-
-@keyframes sweep {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
 }
 
 .act__second {
   height: 40px;
   padding: 0 16px;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: var(--chip);
-  font-family: var(--display);
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--paper);
   font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-2);
-  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
-    background var(--t-fast) var(--ease);
+  font-weight: 600;
+  color: var(--ink);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 
 .act__second:hover {
-  background: var(--chip-hover);
-  color: var(--ink);
+  background: var(--ink);
+  color: #fff;
 }
 
 .act__second[disabled] {
-  opacity: 0.55;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .act__second--text {
   margin-left: auto;
-  padding: 0 4px;
+  padding: 0 2px;
+  border: 0;
   background: transparent;
   color: var(--ink-2);
+  font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--line-2);
   text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
 }
 
 .act__second--text:hover {
   background: transparent;
   color: var(--ink);
-  text-decoration-color: var(--ink-3);
+  text-decoration-color: var(--ink);
 }
 
 /* ── errors ──────────────────────────────────────────────────────── */
@@ -1011,10 +921,11 @@ code {
 .error {
   padding: 10px 14px;
   border-radius: var(--r-sm);
-  background: var(--clay-wash);
+  background: var(--tint);
+  border-left: 2px solid var(--ink);
   font-size: 13px;
   line-height: 1.5;
-  color: var(--clay-deep);
+  color: var(--ink);
 }
 
 /* ── footer ──────────────────────────────────────────────────────── */
@@ -1034,92 +945,39 @@ code {
 
 .foot__steps {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .foot__steps span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .foot__steps b {
-  font-family: var(--display);
-  font-weight: 600;
-  color: var(--ink);
+  font-weight: 700;
+  color: var(--blue);
 }
 
 .foot__policy {
-  font-family: var(--num);
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 0.01em;
 }
 
-/* ── motion ──────────────────────────────────────────────────────────
-   Four small moves, each tied to something the user did:
-     · content eases in when the screen changes
-     · the active slide lifts and settles as you swipe
-     · the measure line draws itself when the width changes
-     · the plate breathes once on hover; corner ticks pull outward
-   Nothing loops except the export sweep.
-*/
+/* ── view transitions ────────────────────────────────────────────── */
 
-.empty,
-.work {
-  animation: ease-in var(--t-slow) var(--ease-out) both;
-}
-
-@keyframes ease-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.slide {
-  animation: settle var(--t-base) var(--ease-out) both;
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-
-.measure {
-  animation: draw var(--t-slow) var(--ease-out) both;
-}
-
-@keyframes draw {
-  from {
-    opacity: 0;
-    transform: scaleX(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.plate {
-  view-transition-name: artwork;
-}
-.reel-wrap {
-  view-transition-name: artwork;
-}
 ::view-transition-old(artwork),
 ::view-transition-new(artwork) {
   animation-duration: var(--t-base);
   animation-timing-function: var(--ease-out);
 }
 
-/* ── a 320px phone (iPhone SE, older Androids) ───────────────────── */
+/* ── a 320px phone ───────────────────────────────────────────────── */
 
 @media (max-width: 699px) {
   .foot__steps {
@@ -1132,7 +990,7 @@ code {
     gap: 8px;
   }
   .set__key {
-    width: 52px;
+    width: 54px;
     font-size: 9px;
     letter-spacing: 0.1em;
   }
@@ -1145,43 +1003,40 @@ code {
     padding: 0;
     min-width: 0;
   }
-  .lead__sub {
-    font-size: 13.5px;
-  }
 }
 
-/* ── desktop enhancement ─────────────────────────────────────────── */
+/* ── desktop ─────────────────────────────────────────────────────── */
 
 @media (min-width: 700px) {
   .act__primary {
     flex: 0 0 auto;
-    min-width: 218px;
+    min-width: 224px;
   }
   .set__key {
     width: 96px;
     font-size: 10px;
   }
+  .lead__sub {
+    font-size: 10.5px;
+  }
 }
 
 @media (min-width: 900px) {
   .sheet {
-    padding-top: calc(var(--safe-top) + 26px);
+    padding-top: calc(var(--safe-top) + 30px);
   }
   .main {
-    padding-top: 34px;
+    padding-top: 38px;
   }
   .lead__title {
-    font-size: 46px;
-    letter-spacing: -0.02em;
-    max-width: 18ch;
-  }
-  .lead__sub {
-    margin-top: 11px;
+    font-size: clamp(52px, 5.6vw, 72px);
+    letter-spacing: -0.032em;
+    max-width: 16ch;
   }
   .reel {
-    --slide-h: clamp(220px, 34vh, 380px);
+    --slide-h: clamp(220px, 32vh, 380px);
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
   }
   .reel-wrap {
     padding: 18px 0;
@@ -1189,45 +1044,39 @@ code {
   .sets {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 34px;
-    border-top: 1px solid var(--line);
-    padding-top: 4px;
+    gap: 0 40px;
   }
   .set {
-    min-height: 46px;
+    min-height: 48px;
   }
   .set:nth-child(3),
   .set:nth-child(4) {
-    border-bottom: 0;
+    border-bottom: 1px solid var(--line);
   }
   .act {
     gap: 12px;
   }
   .act__primary {
-    height: 52px;
+    height: 54px;
   }
 }
 
 @media (min-width: 1180px) {
   .reel {
-    --slide-h: clamp(260px, 36vh, 420px);
+    --slide-h: clamp(260px, 34vh, 420px);
   }
 }
 
-/* short viewports (iPhone SE, a landscape phone): tighten the whole column so
-   the artwork and the controls both stay in play */
+/* short viewports: tighten the column so the artwork and controls both fit */
 @media (max-height: 620px) {
   .reel {
     --slide-h: clamp(92px, 20vh, 170px);
   }
   .plate {
-    padding: 24px 18px;
+    padding: 26px 18px;
   }
   .lead__title {
-    font-size: clamp(23px, 6vw, 30px);
-  }
-  .lead {
-    padding-bottom: 10px;
+    font-size: clamp(26px, 7vw, 34px);
   }
   .lead__sub {
     display: none;
@@ -1256,10 +1105,32 @@ code {
   .act__primary[data-busy='true']::after {
     animation: none;
   }
-  /* a View Transition is a full-page cross-fade; off means off */
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* ── keyframes ───────────────────────────────────────────────────── */
+
+@keyframes ease-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(100%);
   }
 }
