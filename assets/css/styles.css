@@ -286,23 +286,6 @@ code {
   color: var(--ink);
 }
 
-.head__sign {
-  /* the mark: the real artwork, traced to vector, so it stays sharp and adds
-     no raster weight. It is the one printed element in a page of set type. */
-  margin-left: auto;
-  flex: none;
-  display: block;
-  width: 168px;
-  max-width: 46%;
-  line-height: 0;
-}
-
-.head__sign img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 /* ── main ────────────────────────────────────────────────────────── */
 
 .main {

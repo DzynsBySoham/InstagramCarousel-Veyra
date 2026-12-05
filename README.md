@@ -91,10 +91,6 @@ nowhere else. No cream, no warm greys, no muted accents.
   `+0.14em` tracking, buttons at 600, numbers with tabular figures.
 - Two families, six woff2 files, 133 KB. Nothing from a CDN.
 
-The masthead mark is **not type**: it is the supplied DzynsBySoham artwork, keyed
-off its background, traced to vector and recoloured to the page's ink and cobalt.
-It ships as `assets/mark.svg`.
-
 **Colour**
 Paper is `#FFFFFF` — not cream, not bone, not off-white. Ink is `#0A0A0A`, with
 `#3A3A3A` and `#6B6B6B` behind it (5.3:1). Hairlines `#E6E6E6`, tint `#F1F1F1`.
@@ -131,7 +127,6 @@ assets/js/app.js               UI controller (one state object, three renders)
 assets/js/splitter-engine.js   geometry + canvas slicing
 assets/js/zip-writer.js        minimal stored-ZIP writer (no library)
 assets/fonts/                  self-hosted Newsreader and Figtree (6 woff2, 133 KB)
-assets/mark.svg                DzynsBySoham mark, traced to vector (37 KB)
 serve.mjs                      optional static server for local review
 ```
 
