@@ -137,13 +137,10 @@ Two families, and the contrast between them is the composition.
   geometrics fall apart. Numerals are `tabular-nums` so the readout does not
   jitter as it updates.
 
-- **Great Vibes** — the signature in the masthead, and the only place a third
-  face is allowed. It is a connected copperplate script: single-stroke, high
-  contrast, with a descender loop that runs nearly a third of an em below the
-  baseline. A script is a fragile thing to put in a masthead — it is not legible
-  at 9px and it disagrees with everything around it at 40px — so it appears at
-  exactly one size, 26px, untracked, optically trimmed by `margin-bottom` so it
-  does not open a gap under the header rule.
+- **Great Vibes** — half of the masthead lock-up, and the only place a third
+  face is allowed. A connected copperplate script: single-stroke, thick and
+  thin, with an ascender that sweeps up past its own line box. It appears once,
+  at 24px, and it is never used for anything else.
 
 Seven woff2 files, 174 KB, self-hosted and subset. Nothing from a font CDN, which
 the Content-Security-Policy would block anyway.
@@ -162,12 +159,17 @@ The rebuild starts from the constraint rather than the composition:
   *Nothing is uploaded ever* — at 173px inside a 284px column, and the footer
   line at 266.8px, both measured with real font metrics rather than estimated.
 - **The masthead is three tallies and two words.** Two black bars, one cobalt,
-  then *Carousel* on the left and the **DzynsBySoham** signature on the right,
-  set in Great Vibes. The mark is a register mark rather than a logo: the
-  identity is carried by the script, which is why nothing else on the page uses
-  it. It was pulled right to the same edge as the controls, and at 26px it is
-  the second-largest thing in the masthead after the wordmark's cap height —
-  255.4px of the 284px column at 320px.
+  then *Carousel* on the left and the **Dzyns by / Soham** lock-up on the right.
+  The lock-up is the one piece of real typesetting on the page: **Dzyns by** in
+  Figtree 800 at 10.5px, and **Soham** in Great Vibes at 24px, pulled up 4px and
+  left 5px so the script's ascender crosses above the sans line and its opening
+  stroke overhangs to the left. Neither face reads as a signature alone; the
+  size jump and the overrun are what make it one.
+
+  This is the typographic idea the whole page is built on — two faces whose
+  contrast *is* the design — applied twice: roman against italic in the h1, and
+  sans against script in the masthead. It costs nothing and it is the difference
+  between a page with a script font on it and a page that has been typeset.
 - **Settings are words on hairlines.** Four rows of 44px: a small uppercase
   label, then the options as chips that snap to solid ink when chosen. Targets
   are 34px and each group is one tab stop, with arrow keys and Home/End moving
