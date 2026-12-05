@@ -106,8 +106,9 @@ White, black, one cobalt. That is the whole colour decision.
 - **The selected state spends no colour.** A chosen setting is solid ink with
   white text — **19.8:1**. If selection were cobalt, the page would have two
   competing blue blobs and the button would stop being the only thing to press.
-- **Two non-decorative colours.** `#157F3C` is the "local only" dot, `#8A4A00`
-  is the upscale warning. Both mean something; neither is used as styling.
+- **One non-decorative colour.** `#8A4A00` is the upscale warning, and it is
+  the only chromatic value on the page besides cobalt. It means something; it is
+  never used as styling.
 
 | token | hex | contrast |
 | --- | --- | --- |
@@ -118,7 +119,7 @@ White, black, one cobalt. That is the whole colour decision.
 | line / line-2 | `#E6E6E6` / `#D0D0D0` | hairlines only |
 | tint / tint-2 | `#F1F1F1` / `#E8E8E8` | reel ground, chips |
 | blue / blue-deep | `#1B3BFF` / `#1230E0` | 6.74 white-on |
-| amber / green | `#8A4A00` / `#157F3C` | warning / local |
+| amber | `#8A4A00` | upscale warning, nothing else |
 
 ## 6. Why these typefaces
 
@@ -136,7 +137,15 @@ Two families, and the contrast between them is the composition.
   geometrics fall apart. Numerals are `tabular-nums` so the readout does not
   jitter as it updates.
 
-Six woff2 files, 148 KB, self-hosted and subset. Nothing from a font CDN, which
+- **Great Vibes** — the signature in the masthead, and the only place a third
+  face is allowed. It is a connected copperplate script: single-stroke, high
+  contrast, with a descender loop that runs nearly a third of an em below the
+  baseline. A script is a fragile thing to put in a masthead — it is not legible
+  at 9px and it disagrees with everything around it at 40px — so it appears at
+  exactly one size, 26px, untracked, optically trimmed by `margin-bottom` so it
+  does not open a gap under the header rule.
+
+Seven woff2 files, 174 KB, self-hosted and subset. Nothing from a font CDN, which
 the Content-Security-Policy would block anyway.
 
 ## 7. Why the page is shaped this way
@@ -153,8 +162,12 @@ The rebuild starts from the constraint rather than the composition:
   *Nothing is uploaded ever* — at 173px inside a 284px column, and the footer
   line at 266.8px, both measured with real font metrics rather than estimated.
 - **The masthead is three tallies and two words.** Two black bars, one cobalt,
-  then *Carousel* and *LOCAL ONLY* with a green dot. It is a register mark, and
-  it is the only logo the page needs.
+  then *Carousel* on the left and the **DzynsBySoham** signature on the right,
+  set in Great Vibes. The mark is a register mark rather than a logo: the
+  identity is carried by the script, which is why nothing else on the page uses
+  it. It was pulled right to the same edge as the controls, and at 26px it is
+  the second-largest thing in the masthead after the wordmark's cap height —
+  255.4px of the 284px column at 320px.
 - **Settings are words on hairlines.** Four rows of 44px: a small uppercase
   label, then the options as chips that snap to solid ink when chosen. Targets
   are 34px and each group is one tab stop, with arrow keys and Home/End moving
