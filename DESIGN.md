@@ -153,26 +153,8 @@ The rebuild starts from the constraint rather than the composition:
   artwork once there is one. Widest line on the page at 320px is the kicker —
   *Nothing is uploaded ever* — at 173px inside a 284px column, and the footer
   line at 266.8px, both measured with real font metrics rather than estimated.
-- **The masthead is three tallies and two words.** Two black bars, one cobalt,
-  then *Carousel* on the left and the **DzynsBySoham** mark on the right.
-
-  The mark is the supplied artwork, keyed off its black background to the stroke
-  cores, traced to vector and recoloured to the page's ink and cobalt. It ships
-  as `assets/mark.svg` (37 KB), so it is resolution-independent and adds no
-  raster weight. It is the one printed element on a page of set type, which is
-  the point: the identity is a logotype, not a heading.
-
-  Two things were tried and thrown away before this. Setting the mark in a
-  Google script face (Great Vibes, Alex Brush, Parisienne, Pinyon) never matched
-  — those faces are lighter, wider and less slanted than the reference, and at a
-  168px masthead the difference is obvious. Rasterising the artwork and keying it
-  on alpha failed differently: the source is a glow-on-black image, so the bloom
-  eats the counters and the script turns to mush below 300px.
-
-  The page's typographic idea is one face against another — roman against italic
-  in the h1. The mark is deliberately outside that system: it is artwork, not
-  typesetting, and trying to fake it with a script face only produced a worse
-  version of a logo.
+- **The masthead is three tallies and one word.** Two black bars, one cobalt,
+  then *Carousel*. That is the whole masthead.
 - **Settings are words on hairlines.** Four rows of 44px: a small uppercase
   label, then the options as chips that snap to solid ink when chosen. Targets
   are 34px and each group is one tab stop, with arrow keys and Home/End moving
