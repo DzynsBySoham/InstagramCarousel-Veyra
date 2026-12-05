@@ -149,9 +149,9 @@ The rebuild starts from the constraint rather than the composition:
 
 - **It has to work at 320px wide with a notch.** The masthead is 13px, sits
   below `env(safe-area-inset-top)`, and the tallest thing on screen is the
-  artwork once there is one. Widest line on the page at 320px is the two-fact
-  kicker at 240.8px inside a 284px column — measured with real font metrics,
-  not estimated.
+  artwork once there is one. Widest line on the page at 320px is the kicker —
+  *Nothing is uploaded ever* — at 173px inside a 284px column, and the footer
+  line at 266.8px, both measured with real font metrics rather than estimated.
 - **The masthead is three tallies and two words.** Two black bars, one cobalt,
   then *Carousel* and *LOCAL ONLY* with a green dot. It is a register mark, and
   it is the only logo the page needs.
