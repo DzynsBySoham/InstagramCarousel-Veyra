@@ -89,14 +89,11 @@ nowhere else. No cream, no warm greys, no muted accents.
   roman against italic, is the gesture the page is built on.
 - *Figtree* (variable 300–900) — everything else: micro-labels at 500 with
   `+0.14em` tracking, buttons at 600, numbers with tabular figures.
-- *Great Vibes* — the script half of the masthead lock-up, at one size and
-  nowhere else. A third face is a debt; it is paid here by never reusing it.
+- Two families, six woff2 files, 133 KB. Nothing from a CDN.
 
-**The lock-up.** The masthead is the page's one piece of real typesetting:
-**Dzyns by** in Figtree 800 / 10.5px, **Soham** in Great Vibes / 24px pulled up
-4px and left 5px so the ascender crosses the line above it. Two faces, two
-sizes, one overlapping edge — the same idea as roman-against-italic in the h1.
-- Two families plus the signature, seven woff2 files, 174 KB. Nothing from a CDN.
+The masthead mark is **not type**: it is the supplied DzynsBySoham artwork, keyed
+off its background, traced to vector and recoloured to the page's ink and cobalt.
+It ships as `assets/mark.svg`.
 
 **Colour**
 Paper is `#FFFFFF` — not cream, not bone, not off-white. Ink is `#0A0A0A`, with
@@ -133,7 +130,8 @@ assets/css/styles.css          tokens, layout, motion
 assets/js/app.js               UI controller (one state object, three renders)
 assets/js/splitter-engine.js   geometry + canvas slicing
 assets/js/zip-writer.js        minimal stored-ZIP writer (no library)
-assets/fonts/                  self-hosted Newsreader, Figtree and Great Vibes (7 woff2, 174 KB)
+assets/fonts/                  self-hosted Newsreader and Figtree (6 woff2, 133 KB)
+assets/mark.svg                DzynsBySoham mark, traced to vector (37 KB)
 serve.mjs                      optional static server for local review
 ```
 

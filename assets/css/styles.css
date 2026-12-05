@@ -27,13 +27,6 @@
   src: url('../fonts/newsreader-latin-400-italic.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Great Vibes';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('../fonts/great-vibes-latin-400-normal.woff2') format('woff2');
-}
-@font-face {
   font-family: 'Figtree';
   font-style: normal;
   font-weight: 300 900;
@@ -106,7 +99,6 @@
 
   --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --sans: 'Figtree', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --script: 'Great Vibes', 'Snell Roundhand', 'Apple Chancery', cursive;
 
   --ease: cubic-bezier(0.22, 0.7, 0.3, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -295,36 +287,20 @@ code {
 }
 
 .head__sign {
-  /* The lock-up from the reference: a small heavy sans line, and a script
-     larger than it that crosses above. Neither face is decoration — the
-     contrast between them is the mark, and it happens only here. */
+  /* the mark: the real artwork, traced to vector, so it stays sharp and adds
+     no raster weight. It is the one printed element in a page of set type. */
   margin-left: auto;
   flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-right: 2px;
+  display: block;
+  width: 168px;
+  max-width: 46%;
+  line-height: 0;
 }
 
-.head__sign-a {
-  font-family: var(--sans);
-  font-size: 10.5px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-}
-
-.head__sign-b {
-  font-family: var(--script);
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: 0;
-  color: var(--ink);
-  /* the script's ascender sweeps up across the sans line and its start
-     overhangs to the left — the interlock that makes two faces read as one */
-  margin-top: -4px;
-  margin-left: -5px;
+.head__sign img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* ── main ────────────────────────────────────────────────────────── */

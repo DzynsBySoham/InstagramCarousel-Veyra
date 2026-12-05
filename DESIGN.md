@@ -137,12 +137,7 @@ Two families, and the contrast between them is the composition.
   geometrics fall apart. Numerals are `tabular-nums` so the readout does not
   jitter as it updates.
 
-- **Great Vibes** — half of the masthead lock-up, and the only place a third
-  face is allowed. A connected copperplate script: single-stroke, thick and
-  thin, with an ascender that sweeps up past its own line box. It appears once,
-  at 24px, and it is never used for anything else.
-
-Seven woff2 files, 174 KB, self-hosted and subset. Nothing from a font CDN, which
+Two faces, six woff2 files, 133 KB, self-hosted and subset. Nothing from a font CDN, which
 the Content-Security-Policy would block anyway.
 
 ## 7. Why the page is shaped this way
@@ -159,17 +154,25 @@ The rebuild starts from the constraint rather than the composition:
   *Nothing is uploaded ever* — at 173px inside a 284px column, and the footer
   line at 266.8px, both measured with real font metrics rather than estimated.
 - **The masthead is three tallies and two words.** Two black bars, one cobalt,
-  then *Carousel* on the left and the **Dzyns by / Soham** lock-up on the right.
-  The lock-up is the one piece of real typesetting on the page: **Dzyns by** in
-  Figtree 800 at 10.5px, and **Soham** in Great Vibes at 24px, pulled up 4px and
-  left 5px so the script's ascender crosses above the sans line and its opening
-  stroke overhangs to the left. Neither face reads as a signature alone; the
-  size jump and the overrun are what make it one.
+  then *Carousel* on the left and the **DzynsBySoham** mark on the right.
 
-  This is the typographic idea the whole page is built on — two faces whose
-  contrast *is* the design — applied twice: roman against italic in the h1, and
-  sans against script in the masthead. It costs nothing and it is the difference
-  between a page with a script font on it and a page that has been typeset.
+  The mark is the supplied artwork, keyed off its black background to the stroke
+  cores, traced to vector and recoloured to the page's ink and cobalt. It ships
+  as `assets/mark.svg` (37 KB), so it is resolution-independent and adds no
+  raster weight. It is the one printed element on a page of set type, which is
+  the point: the identity is a logotype, not a heading.
+
+  Two things were tried and thrown away before this. Setting the mark in a
+  Google script face (Great Vibes, Alex Brush, Parisienne, Pinyon) never matched
+  — those faces are lighter, wider and less slanted than the reference, and at a
+  168px masthead the difference is obvious. Rasterising the artwork and keying it
+  on alpha failed differently: the source is a glow-on-black image, so the bloom
+  eats the counters and the script turns to mush below 300px.
+
+  The page's typographic idea is one face against another — roman against italic
+  in the h1. The mark is deliberately outside that system: it is artwork, not
+  typesetting, and trying to fake it with a script face only produced a worse
+  version of a logo.
 - **Settings are words on hairlines.** Four rows of 44px: a small uppercase
   label, then the options as chips that snap to solid ink when chosen. Targets
   are 34px and each group is one tab stop, with arrow keys and Home/End moving
