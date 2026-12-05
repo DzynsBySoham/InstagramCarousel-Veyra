@@ -295,18 +295,36 @@ code {
 }
 
 .head__sign {
-  /* the signature: a connected script, one step larger than the label it
-     replaces, sitting on the same baseline as the wordmark */
+  /* The lock-up from the reference: a small heavy sans line, and a script
+     larger than it that crosses above. Neither face is decoration — the
+     contrast between them is the mark, and it happens only here. */
   margin-left: auto;
   flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: 2px;
+}
+
+.head__sign-a {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.head__sign-b {
   font-family: var(--script);
-  font-size: 26px;
-  /* Great Vibes hangs ~0.32em below the baseline; a 1em line box lets the loop
-     overflow the row instead of pushing the header rule down */
+  font-size: 24px;
   line-height: 1;
   letter-spacing: 0;
   color: var(--ink);
-  padding-right: 2px;
+  /* the script's ascender sweeps up across the sans line and its start
+     overhangs to the left — the interlock that makes two faces read as one */
+  margin-top: -4px;
+  margin-left: -5px;
 }
 
 /* ── main ────────────────────────────────────────────────────────── */

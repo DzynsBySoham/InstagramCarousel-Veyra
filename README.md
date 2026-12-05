@@ -89,8 +89,13 @@ nowhere else. No cream, no warm greys, no muted accents.
   roman against italic, is the gesture the page is built on.
 - *Figtree* (variable 300–900) — everything else: micro-labels at 500 with
   `+0.14em` tracking, buttons at 600, numbers with tabular figures.
-- *Great Vibes* — the `DzynsBySoham` signature in the masthead, at one size and
+- *Great Vibes* — the script half of the masthead lock-up, at one size and
   nowhere else. A third face is a debt; it is paid here by never reusing it.
+
+**The lock-up.** The masthead is the page's one piece of real typesetting:
+**Dzyns by** in Figtree 800 / 10.5px, **Soham** in Great Vibes / 24px pulled up
+4px and left 5px so the ascender crosses the line above it. Two faces, two
+sizes, one overlapping edge — the same idea as roman-against-italic in the h1.
 - Two families plus the signature, seven woff2 files, 174 KB. Nothing from a CDN.
 
 **Colour**
