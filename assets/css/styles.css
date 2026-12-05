@@ -350,16 +350,6 @@ code {
   color: var(--ink-3);
 }
 
-/* a 1px rule between the two facts, not a dot */
-.lead__sub span + span::before {
-  content: '';
-  display: inline-block;
-  width: 14px;
-  height: 1px;
-  margin-right: 8px;
-  vertical-align: 2.5px;
-  background: var(--line-2);
-}
 
 /* ── empty state ─────────────────────────────────────────────────── */
 
@@ -965,8 +955,11 @@ code {
 }
 
 .foot__policy {
-  font-size: 10.5px;
-  letter-spacing: 0.01em;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
 /* ── view transitions ────────────────────────────────────────────── */
